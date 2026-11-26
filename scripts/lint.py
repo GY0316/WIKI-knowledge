@@ -24,6 +24,7 @@ REQUIRED = {
 FENCE = re.compile(r"```.*?```|~~~.*?~~~", re.S)
 INLINE = re.compile(r"`[^`\n]*`")
 LINK = re.compile(r"\[\[([^\]\n]+?)\]\]")
+ASSET_SUFFIXES = (".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".pdf", ".mp4", ".webm")
 
 
 def strip_code(text):
@@ -55,7 +56,8 @@ def parse_fm(fm):
 def targets(body):
     for raw in LINK.findall(strip_code(body)):
         name = raw.split("|")[0].split("#")[0].strip()
-        if name:
+        # 附件嵌入（![[x.webp]] 等）不是页面链接，不参与死链判定
+        if name and not name.lower().endswith(ASSET_SUFFIXES):
             yield name
 
 

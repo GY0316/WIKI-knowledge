@@ -1,7 +1,7 @@
 ---
 title: 知识库索引
 type: index
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 
 # 知识库索引
@@ -65,6 +65,7 @@ updated: 2026-11-25
 - [[API交互面与契约治理]] — 三类接口（MCP、无 OpenAPI 的 HTTP、FastAPI）的契约、版本、订阅与双向读写设计，含 Outbox 投递、ACL 防腐层与完整报文示例
 - [[通讯协议对比与选型]] — REST/SOAP/gRPC/GraphQL/Webhook/WebSocket/WebRTC 的分层、报文、代码与坑，补 SSE、MQTT、Kafka 等遗漏协议和选型矩阵
 - [[Nginx的需求与实现原理]] — 两条视频合成的需求结论：容量需求刚性、部署需求渐进，11 条需求到实现与验收信号的映射
+- [[Nginx的架构定位与落地]] — 补齐视频没讲的五类职责（整形/防护/缓存/鉴权/可观测），并给出 FastAPI+React 项目的完整站点配置与上线验收
 - [[AI术语分层与Agent产品形态]] — 按模型/能力/产品/岗位四层拆解 AI 术语，含 Agent 判定三条件、Workflow 边界与网页版/CLI/Desktop 对比
 - [[测试业务链的Agent落点]] — 需求→策划→用例→执行→报告五段的 Agent 适用性、形态与落地顺序
 - [[PCB检查的Agent架构]] — 确定性引擎检查、Agent 调度分诊、LLM 解释表达的 L0-L5 分层

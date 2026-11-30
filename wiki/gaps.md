@@ -1,7 +1,7 @@
 ---
 title: 学习缺口
 type: gaps
-updated: 2026-11-25
+updated: 2026-11-27
 ---
 
 # 学习缺口
@@ -35,6 +35,14 @@ updated: 2026-11-25
 - [ ] Nginx 限流与缓冲区的**参数基准**——限流算法与灰度切流的做法已由 [[Nginx的架构定位与落地]] 补齐（漏桶 burst/nodelay、dry-run、ingress canary），[[Nginx最小配置骨架]] 也已给出路径拼接、长连接与排障对照，但仍缺"这台机器该调成多少"的压测依据 — 生产压测数据 + 官方 tuning 文档
 - [ ] 入口层选型：Nginx / Caddy / Traefik / Kong / APISIX 的取舍与迁移成本 — 视频只提到 Nginx，库内没有横向对比 — 各项目官方文档 + 基准测试
 - [ ] "master 共享监听 fd" 与 `reuseport` 两种模式的连接分布均匀性、惊群效应与实测差异 — [[Nginx的需求与实现原理]] 只指出两种做法，没给取舍依据 — 内核 `SO_REUSEPORT` 文档 + nginx 官方说明 + 压测
+- [ ] 国内 Desktop harness（Kimi Code、DeepSeekHarness、豆包工作、WorkBuddy）的实测对照与七维打分 — [[Agent引擎与宿主分层]] 的判断来自模型既有认知，当次检索被 403 拒绝，未核实 — 各产品官方文档 + 同一任务的跨产品实测
+- [ ] 引擎↔宿主的“事件流”接口规范，以及跨会话约定层换 harness 的迁移成本 — [[Agent引擎与宿主分层]] 只做了行为观察 — Claude Agent SDK 文档、各宿主实现、一次真实迁移记录
+- [ ] 网页端“专家 agent”类产品的形态与工程细节（GPTs / Coze / Dify：知识库分块、混合检索、引用与拒答、平台预制引擎的可配置边界） — 2026-11-27 query 发现库内只有 RAG 的零散提及，缺独立页面，无法判断“专家 agent 到底是不是 agent” — 各平台产品文档 + RAG 工程实践文章 + 一次上手实测
+- [ ] OpenClaw 的安全模型与长期运行表现（CVE 详情、沙箱与权限边界、Memory 可靠性、多 agent 路由、token 成本） — [[OpenClaw]] 只有官方描述与二手报道 — 安全审计报告、CVE 详情、真实部署记录与成本数据
+- [ ] Kimi Claw 与豆包移动端的“手机—桌面”联动机制（执行端在哪、能否碰本机文件、权限与数据边界） — 2026-11-27 query 只有 HN 讨论与产品标题，Kimi 官网页面内容为空、豆包缺一手资料 — 官方文档/发布会 + 实际试用
+- [ ] LLM 中转站 / 模型网关的工程细节：prompt caching 透传、tool calling 保真（thinking block、tool_use id、stop_reason、并行调用）、上下文静默截断、配额感知回退与计费加价 — 2026-11-27 query 只从 [[GitHub 星标仓库总览]] 的 G3 组（cc-switch、OmniRoute）与 [[反向代理与统一入口层]] 的通用网关框架外推，无一手资料 — OmniRoute / LiteLLM / one-api 源码与文档 + 同一 agent 任务在直连与中转下的对照实测
+- [ ] 模型厂商三种商品形态的边界：官方 API、订阅产品（Claude Pro/Max、ChatGPT Plus、Kimi 套餐）、开放权重自托管——各自的 ToS 限制、计费口径与单 token 成本 — 2026-11-27 query 发现 [[Agent引擎与宿主分层]] 只说“可换 API/BYOK/本地权重”，未展开三者差异 — 各家定价页与 ToS + orca 这类“订阅跑 agent 集群”工具的合规说明
+- [ ] 模型身份的验证方法：如何用固定 eval set 判断一个端点背后真的是宣称的模型（而非降级、混用或截断版本） — 2026-11-27 query 发现“模型名是声明不是事实”，库内无可操作判据 — 可复现的 agent 评测任务集 + 多端点跑分记录
 
 ## 已解决
 

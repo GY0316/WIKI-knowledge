@@ -16,3 +16,6 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# Skills 快照：不提交任何私钥材料（含上游测试夹具），本地原件保留
+raw/01-articles/skills-snapshots/**/tests/fixtures/tls/*.key

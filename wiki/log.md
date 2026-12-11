@@ -232,3 +232,57 @@ type: log
 - 硬件选型：验证用 Quest 3 / Vision Pro；眼镜形态看 Snap Spectacles、Xreal、RayNeo、Rokid；企业场景理解看 Magic Leap 2。工程取舍：VRM + toon shader、标记物降级识别、端云混合、只做视觉一致的物理交互。
 - 新建综合页 [[AR眼镜与3D数字人交互可行性]]；与 [[跨端开发]] 的「先定端再定栈」互链；gaps.md 登记 AR 硬件规格与实测缺口；更新索引。
 - ⚠️ 库内无 AR/XR 资料，本页为库外补充，硬件状态基于模型既有认知（截止 2026-05），未经一手规格与实测验证。
+
+## [2026-12-04] sync | GitHub 星标与关注列表
+
+- 抓取 GitHub 公开 API：`GET /users/GY0316/starred`（两页合并，135 个星标仓库）与 `GET /users/GY0316/following`（4 个关注账号）。
+- 与 [[GitHub 星标快照 2026-11]] 对比：新增 39 个公开星标，移除 0 个；新增方向集中在 AI coding、spec-driven、Agent/MCP、数据库、3D/视频/语音和系统工具。
+- 更新 [[GitHub 星标仓库总览]]：135 个星标按 15 个主题、9 种形态重新生成分类和统计，补充 Following 小节。
+- 新建 [[GitHub 星标快照 2026-12]]，保存最新星标与关注列表的字段、获取方式、版本差异和数据边界；更新 `wiki/index.md`。
+- 快照文件保留在 `raw/01-articles/`，不归档到 `raw/09-archive/`，便于后续重抓对比。
+
+## [2026-12-05] query | Agent 工具分层与多 Agent 协作
+
+- 把模型、Harness、Host、编排层、工具、知识、ACP/MCP 与模型接入层拆开，修正“供应商是大脑”和“CLI/IDE 是工具”的常见混淆。
+- 明确 Agent 编排负责任务生命周期、工作区、权限、测试和合并；ACP 是客户端与 Agent 之间的通信协议，不是编排本身。
+- 对照 DeepSeek Harness、Orca、T3 Code、Warp：Harness 执行任务，Orca 远程调度和协作，T3 Code 远程控制，Warp 提供本地终端体验。
+- 指出“Codex 写文档、Claude 写代码、Antigravity 做 UI”只能作为实验假设；专业 Agent 应由 Role Profile + Skills + Tools + Context + Acceptance Tests 定义。
+- 用 PCB 检测案例说明 Skill 与确定性 DRC/ERC 的边界，并给出 cc-switch、Magpie、OmniRoute 的配置和路由分工。
+- 新建 [[Agent工具分层与多Agent协作]]，与 [[Agent引擎与宿主分层]]、[[多智能体适用边界]]、[[Agent开发工程师技能树]]、[[PCB检查的Agent架构]] 建立互链；更新索引。
+- 记录缺口：Orca/T3 Code/DeepSeek Harness 的远程与 ACP 实测、厂商能力固定评测集、ACP/MCP 正式规范与安全边界。
+
+## [2026-12-05] create | 可复用 Skills 与 MCP 汇总
+
+- 新建 [[可复用Skills与MCP汇总]]，作为后续从网上发现的 Skills、MCP Server 与能力包的统一登记入口。
+- 分开记录 Skill 的工作流/入口/依赖/验收和 MCP 的 Server 类型/工具/配置/权限，避免把提示词、插件和外部工具混为一类。
+- 加入候选模板、评审问题、跨项目导入检查单、本地配置入口参考、讨论记录与缺口清单；更新索引，暂不写入任何私密凭据或个人项目数据。
+
+## [2026-12-05] ingest | Skills 热榜候选
+
+- 将用户提供的 Skills 热榜摘录登记到 [[可复用Skills与MCP汇总]]：`find-skills`、`hyperframes-cli`、`agent-browser`、`hyperframes`、`grill-me`、`design-mobile-apps`、`media-use`、`reddit-automation`、`hyperframes-registry`、`grill-with-docs`，以及周增量黑马 `ui-taste`、`ai-video-generation`。
+- 保留榜单的累计值、周增量和排名作为“发现信号”，统一标注为待核验，不把热度等同于质量、安全、真实安装量或官方认证。
+- 按 Skill 工作流、浏览器/媒体权限、平台合规、供应链、文件写入和许可证问题补充初审提示；下一步逐条核验仓库和实际运行效果。
+
+## [2026-12-05] ingest | Skills 系列原件备份
+
+- 按发布方聚合抓取公开 Skills 仓库原件：`anthropics/skills`、`designed-by-ai/skills`、`flowkit-labs/skills`、`heygen-com/hyperframes`、`mattpocock/skills`、`vercel-labs/agent-browser`、`vercel-labs/skills`。
+- 原件保存到 `raw/01-articles/skills-snapshots/2026-12-05/publishers/`，保留 `SKILL.md`、脚本、模板、许可证和仓库说明；去掉 `.git`，不含账号凭据或个人数据。
+- HeyGen 仓库采用 `skills/` 稀疏快照，避免把大型视频编辑器代码库和无关构建产物全部塞入知识库；其余系列保存公开仓库原件。
+- 在 [[可复用Skills与MCP汇总]] 补充快照索引、来源链接、Skill 数量、文件规模和待核验项；新增 `raw/01-articles/skills-snapshots/2026-12-05/manifest.md` 记录 commit SHA 和抓取边界。
+- `ui-taste`、`ai-video-generation`、`grill-with-docs` 存在同名或复制品，暂不冒充唯一原件，待后续锁定原始发布方。
+
+## [2026-12-06] ingest | 视频里的 7 个 Skill 候选
+
+- 将用户按出场顺序整理的 7 个视频 Skill 候选登记到 [[可复用Skills与MCP汇总]]：`video-shotcraft`、`xilo-opus-video`、`lemo-opuscar`、`mg-styles-15`、`huashu-art-motion`、`dashi-animationstyle`、`wtt code animation studio`。
+- 保留每个 Skill 的用途、风格/输出线索和依赖风险；统一标记“来源待核验”，不把视频说明当成可安装原件。
+- 视频没有公开仓库地址或代码，作者称提示词和文档需要在评论区留言索取；待拿到原始材料后，再补来源、许可证、版本、权限和验收记录。
+
+## [2026-12-06] ingest | RK3588 端侧 AI 方案（两条抖音视频）
+
+- 用户给出两条抖音收藏：`modal_id=7696351379698322715`（RK3588 本地部署千问 3.5-2B，5 分 11 秒）与 `modal_id=7714893239068773668`（吴工开源 12 层 PCB 的 RK3588 方案，2 分 40 秒）。用 `extract_video` 取 ASR，转写存 `raw/03-transcripts/`，处理后归档至 `raw/09-archive/03-transcripts/`。
+- 新建来源页 2 篇：[[抖音-RK3588本地部署千问3.5-2B（2026-12）]]、[[抖音-RK3588开源硬件方案（2026-12）]]。均含事实核对表与同音错字勘误；把"图形处理器 Cortex-A76+A55"标为口误，"千问 3.5 2B"标为未独立核实。
+- 新建概念 2 篇：[[端侧大模型部署]]（三段延迟 / 五步流程 / 三类报错 / 三个预算）、[[视觉编码器与语言模型分工]]（`.rknn` + `.rkllm` 两文件与图像首字差值的因果）。
+- 新建实体 4 篇：[[RK3588]]、[[RKLLM Toolkit]]、[[RKNN Toolkit]]、[[泰山派4M开发板]]。
+- 新建综合 1 篇：[[RK3588端侧AI方案]]，把硬件与软件两条视频合成一个方案——骨架图、规格取舍、延迟预算、场景匹配、demo 到产品的六项差距、复现清单。
+- 事实基线用瑞芯微官方规格与 Radxa/Firefly 的 RKLLM 部署文档对齐：视觉编码 ≈3.76 s、LLM 加载 ≈3.05 s 与视频 3.8 s / 5 s 量级吻合；补记 2026-03 RKNN3 SDK 对 LLM/VLM 改用 W4A16 G32 的时效性偏差。
+- 更新 `index.md`；在 [[gaps]] 登记功耗散热、连续稳定性、量化精度对照、视频流帧率等待补项。

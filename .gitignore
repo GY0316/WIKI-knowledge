@@ -16,3 +16,6 @@ desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# Skills：本机路径覆盖，不入公开库
+skills/hosts.local.json

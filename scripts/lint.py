@@ -111,6 +111,7 @@ def main():
         and p.name not in (".gitkeep", ".DS_Store")
         and "09-archive" not in p.parts
         and "assets" not in p.parts
+        and "skills-snapshots" not in p.parts
     ]
 
     report = {

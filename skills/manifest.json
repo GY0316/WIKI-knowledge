@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated": "2026-12-11",
   "budget": {
     "max_enabled": 20,
@@ -9,126 +9,185 @@
     "codex-user": "~/.codex/skills",
     "agents-shared": "~/.agents/skills",
     "claude-user": "~/.claude/skills",
-    "wikilife-project": "~/Documents/Code/WIKI-life/.agents/skills",
-    "wikiknowledge-project": "~/Documents/Code/WIKI-knowledge/.claude/skills"
+    "wikilife-project": "~/Projects/WIKI-life/.agents/skills",
+    "wikiknowledge-project": "$REPO/.claude/skills"
+  },
+  "host_policy": {
+    "codex-user": {
+      "owner": "mixed",
+      "check_unregistered": true,
+      "prune": true
+    },
+    "agents-shared": {
+      "owner": "skills-cli",
+      "check_unregistered": false,
+      "prune": false
+    },
+    "claude-user": {
+      "owner": "mixed",
+      "check_unregistered": true,
+      "prune": true
+    },
+    "wikilife-project": {
+      "owner": "project",
+      "check_unregistered": false,
+      "prune": false
+    },
+    "wikiknowledge-project": {
+      "owner": "project",
+      "check_unregistered": false,
+      "prune": false
+    }
   },
   "skills": [
     {
       "name": "lemo-opuscar",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/lemo-opuscar",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "upstream",
       "origin_url": "https://github.com/lemomo-ai/lemo-opuscar",
-      "note": "代码制作短片，按风格库出片"
+      "note": "代码制作短片，按风格库出片；仅 Windows 机器安装"
     },
     {
       "name": "huashu-art-motion",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/huashu-art-motion",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "upstream",
       "origin_url": "https://github.com/alchaincyf/huashu-art-motion",
-      "note": "艺术与视频动画风格配方"
+      "note": "艺术与视频动画风格配方；仅 Windows 机器安装"
     },
     {
       "name": "video-shotcraft",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/video-shotcraft",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "upstream",
       "origin_url": "https://github.com/Vincentwei1021/video-shotcraft",
-      "note": "产品视频镜头卡与音效"
+      "note": "产品视频镜头卡与音效；仅 Windows 机器安装"
     },
     {
       "name": "mg-styles-15",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/mg-styles-15",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "upstream",
       "origin_url": "https://github.com/Vincentwei1021/mg-styles-15",
-      "note": "15 种 MG 风格短片"
+      "note": "15 种 MG 风格短片；仅 Windows 机器安装"
     },
     {
       "name": "dashi-animationstyle",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/dashi-animationstyle",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "local",
       "origin_url": "",
-      "note": "待补来源"
+      "note": "待补来源；仅 Windows 机器安装"
     },
     {
       "name": "wtt-code-video-studio",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/wtt-code-video-studio",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "local",
       "origin_url": "",
-      "note": "待补来源"
+      "note": "待补来源；仅 Windows 机器安装"
     },
     {
       "name": "xilo-opus-video",
       "state": "enabled",
       "scope": "user",
+      "machines": ["windows"],
       "hosts": ["codex-user"],
       "canonical": "~/.codex/skills/xilo-opus-video",
+      "managed_by": "manifest",
+      "deploy": true,
       "source_kind": "local",
       "origin_url": "",
-      "note": "待补来源"
+      "note": "待补来源；仅 Windows 机器安装"
     },
     {
       "name": "find-skills",
       "state": "enabled",
       "scope": "user",
-      "hosts": ["codex-user"],
-      "canonical": "~/.codex/skills/find-skills",
+      "hosts": ["agents-shared"],
+      "canonical": "~/.agents/skills/find-skills",
+      "managed_by": "skills-cli",
+      "deploy": false,
       "source_kind": "upstream",
-      "origin_url": "https://skills.sh/",
-      "note": "技能发现入口；项目级副本应删除"
+      "origin_url": "https://github.com/vercel-labs/skills",
+      "snapshot_id": "vercel-labs/skills/find-skills",
+      "note": "由 skills CLI 安装；快照中有同名原件"
     },
     {
       "name": "orca-cli",
       "state": "enabled",
       "scope": "user",
-      "hosts": ["agents-shared"],
+      "hosts": ["agents-shared", "claude-user"],
       "canonical": "~/.agents/skills/orca-cli",
+      "managed_by": "orca",
+      "deploy": false,
       "source_kind": "host-bundled",
       "origin_url": "",
-      "note": "随 Orca 安装与升级，不手工改"
+      "note": "随 Orca 安装与升级，不手工改；claude-user 是指向 agents-shared 的链接"
     },
     {
       "name": "orca-computer-use",
-      "state": "enabled",
+      "state": "deprecated",
       "scope": "user",
-      "hosts": ["agents-shared"],
+      "hosts": [],
       "canonical": "~/.agents/skills/orca-computer-use",
+      "managed_by": "orca",
+      "deploy": false,
       "source_kind": "host-bundled",
       "origin_url": "",
-      "note": "随 Orca 安装与升级，不手工改"
+      "note": "本机未安装；保留记录便于回溯"
     },
     {
       "name": "orchestration",
-      "state": "enabled",
+      "state": "deprecated",
       "scope": "user",
-      "hosts": ["agents-shared"],
+      "hosts": [],
       "canonical": "~/.agents/skills/orchestration",
+      "managed_by": "orca",
+      "deploy": false,
       "source_kind": "host-bundled",
       "origin_url": "",
-      "note": "随 Orca 安装与升级，不手工改"
+      "note": "本机未安装；保留记录便于回溯"
     },
     {
       "name": "ingest",
       "state": "enabled",
       "scope": "project",
       "hosts": ["wikiknowledge-project"],
-      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/ingest",
+      "canonical": "$REPO/.claude/skills/ingest",
+      "managed_by": "project",
+      "deploy": false,
       "source_kind": "project",
       "origin_url": "",
       "note": "本库专用，随仓库走"
@@ -138,7 +197,9 @@
       "state": "enabled",
       "scope": "project",
       "hosts": ["wikiknowledge-project"],
-      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/query",
+      "canonical": "$REPO/.claude/skills/query",
+      "managed_by": "project",
+      "deploy": false,
       "source_kind": "project",
       "origin_url": "",
       "note": "本库专用，随仓库走"
@@ -148,7 +209,9 @@
       "state": "enabled",
       "scope": "project",
       "hosts": ["wikiknowledge-project"],
-      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/lint",
+      "canonical": "$REPO/.claude/skills/lint",
+      "managed_by": "project",
+      "deploy": false,
       "source_kind": "project",
       "origin_url": "",
       "note": "本库专用，随仓库走"
@@ -158,10 +221,60 @@
       "state": "enabled",
       "scope": "project",
       "hosts": ["wikiknowledge-project"],
-      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/evolve",
+      "canonical": "$REPO/.claude/skills/evolve",
+      "managed_by": "project",
+      "deploy": false,
       "source_kind": "project",
       "origin_url": "",
       "note": "本库专用，随仓库走"
+    },
+    {
+      "name": "feishu",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["claude-user", "codex-user"],
+      "canonical": "~/.claude/skills/feishu",
+      "managed_by": "local",
+      "deploy": false,
+      "source_kind": "local",
+      "origin_url": "",
+      "note": "claude-user 与 codex-user 两侧内容一致；以 claude-user 副本为准"
+    },
+    {
+      "name": "hiui-design",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["claude-user"],
+      "canonical": "~/.claude/skills/hiui-design",
+      "managed_by": "local",
+      "deploy": false,
+      "source_kind": "local",
+      "origin_url": "",
+      "note": "本机自管技能"
+    },
+    {
+      "name": "pdf",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["claude-user", "codex-user"],
+      "canonical": "~/.cc-switch/skills/pdf",
+      "managed_by": "cc-switch",
+      "deploy": false,
+      "source_kind": "host-bundled",
+      "origin_url": "",
+      "note": "cc-switch 部署为链接；与快照里的 Anthropic pdf 不同源"
+    },
+    {
+      "name": "playwright",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/playwright",
+      "managed_by": "local",
+      "deploy": false,
+      "source_kind": "local",
+      "origin_url": "",
+      "note": "本机 Codex 侧安装，带 LICENSE.txt/NOTICE.txt"
     }
   ]
 }

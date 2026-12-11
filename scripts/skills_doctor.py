@@ -197,8 +197,12 @@ def check_catalog(issues):
         else:
             excluded_dirs.add(item["path"])
 
-    snapshot = ROOT / catalog.get("snapshot", "")
-    if snapshot.is_dir():
+    snapshots = catalog.get("snapshots") or [catalog.get("snapshot", "")]
+    for snapshot_value in snapshots:
+        snapshot = ROOT / snapshot_value
+        if not snapshot.is_dir():
+            issues.append("catalog 快照路径失效：%s" % snapshot_value)
+            continue
         for md in snapshot.rglob("SKILL.md"):
             rel = md.relative_to(ROOT).as_posix()
             parent = md.parent.relative_to(ROOT).as_posix()

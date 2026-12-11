@@ -19,17 +19,14 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = ROOT / "raw/01-articles/skills-snapshots/2026-12-05"
-MANIFEST_MD = SNAPSHOT / "manifest.md"
+SNAPSHOT_ROOT = ROOT / "raw/01-articles/skills-snapshots"
 OUT = ROOT / "skills" / "catalog.json"
 
 
-def parse_sources():
-    """从 manifest.md 的表格读取来源、URL、commit。"""
+def parse_manifest(manifest_md):
+    """从某个日期目录的 manifest.md 表格读取来源、URL、commit。"""
     sources = {}
-    if not MANIFEST_MD.is_file():
-        raise SystemExit("找不到 %s" % MANIFEST_MD)
-    for line in MANIFEST_MD.read_text(encoding="utf-8").splitlines():
+    for line in manifest_md.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if not line.startswith("| `"):
             continue
@@ -41,7 +38,7 @@ def parse_sources():
             continue
         link = re.search(r"\[GitHub\]\(([^)]+)\)", cols[1])
         commit = cols[2].strip("`").strip()
-        if not link or not re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        if not link or not re.fullmatch(r"(?:[0-9a-f]{7,40}|unknown)", commit):
             continue
         publisher, repo = name.split("/", 1)
         sources[name] = {
@@ -50,9 +47,35 @@ def parse_sources():
             "repo": repo,
             "origin_url": link.group(1),
             "commit": commit,
-            "path": (SNAPSHOT / "publishers" / name).relative_to(ROOT).as_posix(),
+            "snapshot": manifest_md.parent.name,
+            "snapshot_path": manifest_md.parent.relative_to(ROOT).as_posix(),
+            "path": (
+                manifest_md.parent / "publishers" / name
+            ).relative_to(ROOT).as_posix(),
         }
     return sources
+
+
+def parse_sources():
+    """合并所有日期目录的 manifest.md；同一来源保留最新快照。"""
+    found = {}
+    manifests = sorted(SNAPSHOT_ROOT.glob("*/manifest.md"))
+    if not manifests:
+        raise SystemExit("找不到 %s/*/manifest.md" % SNAPSHOT_ROOT)
+    for manifest_md in manifests:
+        for source, meta in parse_manifest(manifest_md).items():
+            if source not in found:
+                found[source] = meta
+                continue
+            older = found[source]
+            if meta["snapshot"] > older["snapshot"]:
+                meta["previous_snapshots"] = [older["snapshot"]] + older.get(
+                    "previous_snapshots", []
+                )
+                found[source] = meta
+            else:
+                older.setdefault("previous_snapshots", []).append(meta["snapshot"])
+    return found
 
 
 def frontmatter_name(md):
@@ -66,6 +89,21 @@ def frontmatter_name(md):
     for line in match.group(1).splitlines():
         if line.startswith("name:"):
             return line.split(":", 1)[1].strip().strip("\"'")
+    return None
+
+
+def frontmatter_version(md):
+    try:
+        text = md.read_text(encoding="utf-8", errors="replace")[:5000]
+    except OSError:
+        return None
+    match = re.match(r"^---\s*\n(.*?)\n---", text, re.S)
+    if not match:
+        return None
+    for line in match.group(1).splitlines():
+        stripped = line.strip()
+        if stripped.startswith("version:"):
+            return stripped.split(":", 1)[1].strip().strip("\"'")
     return None
 
 
@@ -111,7 +149,6 @@ def build():
             raise SystemExit("快照目录不存在：%s" % source_dir)
         meta["file_count"] = file_count(source_dir)
         meta["license"] = detect_license(source_dir, source)
-        meta["snapshot"] = SNAPSHOT.relative_to(ROOT).as_posix()
 
         source_skills = 0
         for md in sorted(source_dir.rglob("SKILL.md")):
@@ -119,12 +156,23 @@ def build():
             rel = md.parent.relative_to(ROOT).as_posix()
             name = frontmatter_name(md)
             if not name:
-                excluded.append({"path": rel, "reason": "缺少 frontmatter name"})
+                excluded.append(
+                    {
+                        "path": rel,
+                        "snapshot": meta["snapshot"],
+                        "reason": "缺少 frontmatter name",
+                    }
+                )
                 continue
             rel_to_source = md.parent.relative_to(source_dir).as_posix()
             if rel_to_source == "template" and name == "template-skill":
                 excluded.append(
-                    {"path": rel, "name": name, "reason": "模板，不是可启用技能"}
+                    {
+                        "path": rel,
+                        "name": name,
+                        "snapshot": meta["snapshot"],
+                        "reason": "模板，不是可启用技能",
+                    }
                 )
                 continue
             skills.append(
@@ -133,6 +181,8 @@ def build():
                     "source": source,
                     "publisher": meta["publisher"],
                     "repo": meta["repo"],
+                    "version": frontmatter_version(md),
+                    "snapshot": meta["snapshot"],
                     "path": rel,
                     "skill_md": md.relative_to(ROOT).as_posix(),
                     "sha256": hashlib.sha256(md.read_bytes()).hexdigest(),
@@ -173,10 +223,16 @@ def build():
     for source, meta in sources.items():
         meta["skill_count"] = by_source[source]
 
+    snapshot_paths = sorted(
+        item.parent.relative_to(ROOT).as_posix()
+        for item in SNAPSHOT_ROOT.glob("*/manifest.md")
+    )
+
     return {
         "schema_version": 1,
         "generated": "2026-12-11",
-        "snapshot": SNAPSHOT.relative_to(ROOT).as_posix(),
+        "snapshot": snapshot_paths[-1] if snapshot_paths else "",
+        "snapshots": snapshot_paths,
         "sources": [sources[key] for key in sorted(sources)],
         "skills": unique,
         "excluded": excluded,

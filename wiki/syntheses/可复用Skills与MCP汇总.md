@@ -173,6 +173,25 @@ MCP 记录关注“接入了什么外部工具或数据源”，不要只记一�
 
 文件数按实际入库复核（2026-12-11）：`heygen-com/hyperframes` 368、`vercel-labs/agent-browser` 742。`raw/01-articles/skills-snapshots/2026-12-05/manifest.md` 原表是抓取前计数（375 / 746），以 `skills/catalog.json` 为准。
 
+### 2026-12-11 增补
+
+| 发布方 / 仓库 | Skill | 版本 | 快照规模 | 许可证 | 用途 |
+|---|---|---|---:|---|---|
+| `tt-a1i/archify` | `archify`、`archify-pr` | 3.3.5 / 3.3 | 517 files / 24MB | Apache-2.0 | 架构、流程、时序、数据流、ERD、状态、树、时间线、瀑布图；独立 HTML，支持导出与故事视频 |
+| `cathrynlavery/diagram-design` | `diagram-design` | 2.6 | 341 files / 6.7MB | MIT | 54 种工程/商业图表，编辑设计风格；自包含 HTML/SVG/PNG，支持 draw.io/Mermaid/Excalidraw/PlantUML 导入 |
+
+### 两个绘图 Skill 的边界
+
+| 维度 | `archify` | `diagram-design` |
+|---|---|---|
+| 强项 | 代码仓库架构追踪、PR diff、时序与数据流、故事/视频 | 品牌化编辑设计、图表类型覆盖广、导入既有图 |
+| 输出 | 独立 HTML（深/浅色、动效），SVG/PNG/WebM/MP4 | 自包含 HTML（内联 SVG），SVG/PNG |
+| 依赖 | Node >= 18，`bin/archify.mjs` | 纯提示词 + 技能内脚本，无 Node 运行时依赖 |
+| 部署 | 已链接到 `~/.claude/skills/archify`、`archify-pr` | 已由 Claude 插件提供（2.6.74） |
+| 来源 | https://github.com/tt-a1i/archify | https://github.com/cathrynlavery/diagram-design |
+
+选择建议：要看懂一个仓库、一次 PR 或一条调用链，用 `archify`；要做品牌化汇报图、覆盖桑基/热力/甘特/鱼骨等图表类型，用 `diagram-design`。两者都输出独立 HTML，适合直接分享；`archify` 的 Node 依赖需要在本机可用。
+
 ## 未完成的原件核验
 
 - `ui-taste`：搜索到多个同名或近似实现，暂不能唯一确认原始发布方，未冒充保存为原件。

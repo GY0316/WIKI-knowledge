@@ -275,6 +275,45 @@
       "source_kind": "local",
       "origin_url": "",
       "note": "本机 Codex 侧安装，带 LICENSE.txt/NOTICE.txt"
+    },
+    {
+      "name": "archify",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["claude-user"],
+      "canonical": "$REPO/raw/01-articles/skills-snapshots/2026-12-11/publishers/tt-a1i/archify/archify",
+      "managed_by": "manifest",
+      "deploy": true,
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/tt-a1i/archify",
+      "snapshot_id": "tt-a1i/archify/archify",
+      "note": "架构/流程/时序/ERD/时间线等工程图，输出独立 HTML；版本 3.3.5，需 Node >= 18"
+    },
+    {
+      "name": "archify-pr",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["claude-user"],
+      "canonical": "$REPO/raw/01-articles/skills-snapshots/2026-12-11/publishers/tt-a1i/archify/archify-pr",
+      "managed_by": "manifest",
+      "deploy": true,
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/tt-a1i/archify",
+      "snapshot_id": "tt-a1i/archify/archify-pr",
+      "note": "PR / 分支 diff 的架构与流程可视化；依赖 archify 核心"
+    },
+    {
+      "name": "diagram-design",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": [],
+      "canonical": "~/.claude/plugins/marketplaces/diagram-design/skills/diagram-design",
+      "managed_by": "plugin:diagram-design@diagram-design",
+      "deploy": false,
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/cathrynlavery/diagram-design",
+      "snapshot_id": "cathrynlavery/diagram-design/diagram-design",
+      "note": "已由 Claude 插件提供（2.6.74）；快照为 2026-12-11 源码，版本 2.6"
     }
   ]
 }

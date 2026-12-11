@@ -294,3 +294,10 @@ type: log
 - 将 `skills/manifest.json` 对齐到本机：14 条失效路径清零；7 个视频技能标记为仅 Windows；cc-switch、Orca、skills CLI 管理的技能改为只登记不部署；项目技能改用 `$REPO`。
 - 修正 [[可复用Skills与MCP汇总]] 的文件数（`heygen` 368、`agent-browser` 742），并注明原始 `manifest.md` 是抓取前计数。
 - 体检结果：0 问题；`skills_sync.py --plan` 无待执行动作。
+
+## [2026-12-11] ingest | 工程绘图 Skills：archify 与 diagram-design
+
+- 用户提供三个 GitHub 源码包（`archify-main.zip`、`archify.zip`、`diagram-design-main.zip`），在临时目录解包检查，确认来源为 `tt-a1i/archify`（Apache-2.0，v3.3.5）与 `cathrynlavery/diagram-design`（MIT，v2.6）。
+- 新建 2026-12-11 稀疏快照：`archify/` + `archify-pr/`（517 files）与 `skills/diagram-design/`（341 files）；不保存文档站点、CI 与示例站；`manifest.md` 记录版本、许可证与“无 `.git`、commit unknown”的边界。
+- `catalog.json` 扩为多快照：92 个技能 / 9 个来源；`manifest.json` 新增 `archify`、`archify-pr`、`diagram-design` 三条，其中 archify 两条已链接到 `~/.claude/skills`，`diagram-design` 由 Claude 插件托管。
+- 在 [[可复用Skills与MCP汇总]] 补充两个绘图 Skill 的能力边界与选型建议；体检 0 问题。

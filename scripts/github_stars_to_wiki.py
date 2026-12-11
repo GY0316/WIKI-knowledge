@@ -150,6 +150,46 @@ MAPPING = [
     ("ailyProject/aily-blockly", "G14", "工具", ["iot", "ide"], "硬件开发 AI IDE：Arduino / ESP32 / STM32 / MicroPython"),
     # G15 网络与自托管运维
     ("jeessy2/ddns-go", "G15", "工具", ["ddns", "network", "self-hosted"], "单文件 DDNS 客户端：把动态公网 IP 自动更新到阿里云/腾讯云/Cloudflare 等解析"),
+    # 2026-12-04 新增星标
+    ("nvdriver/nvdriver", "G15", "工具", ["gpu", "system"], "GPU 系统软件项目（描述暂缺，按仓库名归类）"),
+    ("wrong-nebula/forma", "G10", "框架", ["3d", "mcp", "agent"], "纯 Rust 的无头 Blender/3D B-rep 建模引擎，带 CLI 与 MCP"),
+    ("lenzhang/UniXNU-xiaomipad8pro", "G15", "教程", ["xnu", "uefi", "mobile"], "小米平板 8 Pro 的 UniXNU/UEFI 设备仓库"),
+    ("flyhero/antumi", "G1", "工具", ["agent", "orchestration", "mcp"], "多 Agent 工作台，支持额度、并行任务与 agent 委派"),
+    ("t8y2/dbx", "G14", "工具", ["database", "mcp", "tool"], "支持 100+ 数据库的跨平台客户端，含桌面、CLI 与 MCP"),
+    ("supabase/supabase", "G8", "框架", ["database", "fullstack"], "面向 Web、移动和 AI 应用的 Postgres 开发平台"),
+    ("heygen-com/hyperframes", "G2", "Skill", ["video", "agent-skills", "animation"], "用 HTML/MCP 编辑和生成视频的开源 AI 视频编辑器"),
+    ("t3-oss/create-t3-app", "G8", "模板", ["nextjs", "typescript", "fullstack"], "TypeScript 类型安全的 Next.js 全栈启动模板"),
+    ("pingdotgg/t3code", "G3", "工具", ["ai-coding", "agent-orchestration"], "从任意电脑或手机控制 Claude Code、Codex 等 agent"),
+    ("multica-ai/multica", "G1", "工具", ["agent", "task-board", "self-hosted"], "人类与 AI coding agent 共用的共享任务板"),
+    ("Alishahryar1/free-claude-code", "G3", "工具", ["ai-coding", "harness"], "跨终端、IDE 和浏览器使用多种 coding harness 的入口"),
+    ("public-apis/public-apis", "G13", "清单", ["api", "awesome-list"], "免费公开 API 的大型聚合清单"),
+    ("github/spec-kit", "G6", "工具", ["spec-driven", "engineering"], "帮助团队启动 SDD 或其他工程流程的工具包"),
+    ("Fission-AI/OpenSpec", "G6", "框架", ["spec-driven", "ai-engineering"], "面向 AI 编程助手的 spec-driven development 工具"),
+    ("ginlix-ai/LangAlpha", "G12", "框架", ["finance", "agent", "langchain"], "面向金融市场的 Claude Code/agent 工具"),
+    ("wbr664393425-lgtm/scaffold-master", "G8", "模板", ["spring", "vue", "admin"], "Spring Boot + Vue 后台管理脚手架，含认证、RBAC 与代码生成"),
+    ("VanGong1999/FDE", "G6", "教程", ["fde", "ai-engineering", "knowledge-base"], "中文 FDE 知识库，覆盖 AI 应用落地、RAG、Agent 与系统设计"),
+    ("moyuxianren01/mesh-avatar-studio-zh", "G10", "工具", ["avatar", "3d", "localization"], "Mesh Avatar Studio 的简体中文维护版"),
+    ("shinshin86/mesh-avatar-studio", "G10", "工具", ["avatar", "3d", "webgl"], "用 coding agent 把一张插画变成可动画的 2D mesh avatar"),
+    ("lnkiai/m3e-canvas", "G7", "工具", ["design", "prompt", "frontend"], "在浏览器草绘 Material 3 Expressive 页面并生成 vibe-coding 提示"),
+    ("yikart/AiToEarn", "G13", "工具", ["automation", "mcp", "social-media"], "面向内容发布与多平台自动化的 AI 工具"),
+    ("OpenMOSS/MOSS-VL", "G10", "框架", ["video", "vlm", "multimodal"], "开源 11B 长视频与实时视频理解模型系列"),
+    ("TencentCloud/TencentDB-Agent-Memory", "G4", "工具", ["memory", "knowledge-graph", "agent"], "把对话、文档和代码转成可治理的 Chat/Skill/Wiki/Code-Graph 记忆资产"),
+    ("jub0t/Concat", "G14", "工具", ["video", "editing", "self-hosted"], "开源 CapCut 替代，支持离线与自动视频编辑"),
+    ("yetone/magpie", "G3", "工具", ["gateway", "ai-coding", "subscription"], "聚合多个 coding 订阅计划并按额度自动切换"),
+    ("deepseek-ai/deepseek-harness", "G1", "框架", ["agent", "plugin", "dsh"], "DeepSeek Harness 的插件化 agent 入口"),
+    ("lexmount/moli", "G5", "框架", ["browser", "agent", "scraping"], "面向 AI agent 的轻量高兼容无头浏览器"),
+    ("storytold/artcraft", "G10", "工具", ["3d", "video", "image"], "面向艺术家、设计师和影视创作者的 AI 创作引擎"),
+    ("geekan/HowToLiveLonger", "G13", "教程", ["health", "learning"], "面向程序员的长寿与健康指南"),
+    ("eternity4719/HowToLiveBetter", "G13", "教程", ["health", "finance", "learning"], "高性价比人生指南，覆盖健康、理财、法律与职业"),
+    ("morluto/rea", "G5", "框架", ["reverse-engineering", "agent", "mcp"], "用 agent 从应用行为到二进制进行逆向分析"),
+    ("GoogleChrome/modern-web-guidance", "G6", "教程", ["web", "agent-skills", "frontend"], "给 coding agent 提供现代 Web 最佳实践"),
+    ("huami1314/GestaltX", "G14", "工具", ["ios", "mobile", "system"], "iOS 27.x 的 MobileGestalt 编辑器"),
+    ("heydamir/unslop", "G2", "Skill", ["ui", "agent-skills", "frontend"], "把 vibe-coded 页面改成设计完成度更高的 UI"),
+    ("debpalash/VoiceStudio", "G10", "工具", ["tts", "voice", "local-first"], "本地优先的 ElevenLabs 替代，覆盖克隆、配音、转写与有声书"),
+    ("erkamyaman/rust-anything", "G3", "工具", ["rust", "migration", "agent-skills"], "逐块把应用迁移并重写到 Rust 的 agent 流程"),
+    ("CursorTouch/Windows-MCP", "G5", "工具", ["mcp", "windows", "automation"], "用于 Windows computer use 的 MCP server"),
+    ("sherlock-project/sherlock", "G11", "工具", ["osint", "security", "tool"], "按用户名跨社交网络检索账号"),
+    ("chartdb/chartdb", "G8", "工具", ["database", "visualization", "schema"], "通过查询生成数据库 ER 图和迁移设计"),
 ]
 
 
@@ -163,7 +203,7 @@ def fmt_stars(n: int) -> str:
 
 
 def main() -> int:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_JSON
+    src = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_JSON
     repos = load(src)
     by_name = {r["full_name"]: r for r in repos}
 
@@ -213,13 +253,13 @@ def main() -> int:
     w("---")
     w("title: GitHub 星标仓库总览")
     w("type: synthesis")
-    w("date: 2026-11-14")
+    w("date: 2026-12-04")
     w("tags: [github-stars, 资源盘点, agent, agent-skills, 学习资源]")
     w("sources:")
     w(f"  - {src.relative_to(ROOT).as_posix()}")
     w("---")
     w("")
-    w("# GitHub 星标仓库总览（2026-11）")
+    w("# GitHub 星标仓库总览（2026-12）")
     w("")
     w("## 一句话结论")
     w("")
@@ -233,7 +273,7 @@ def main() -> int:
     w("")
     w("## 数据与方法")
     w("")
-    w("- 数据源：GitHub 公开 API `GET /users/GY0316/starred`，抓取时间 2026-11-14，快照存于 "
+    w("- 数据源：GitHub 公开 API `GET /users/GY0316/starred`，抓取时间 2026-12-04，快照存于 "
         f"`{src.relative_to(ROOT).as_posix()}`，字段与口径见 [[GitHub 星标快照 2026-11]]。")
     w("- 口径：仅包含**公开**星标仓库；GitHub 私有星标、以及用户在网页端自建的 star 列表（Lists）不在 API 返回里，因此本表不含“用户自己的分组标签”。")
     w("- 分类方式：先按**主题**分 14 组（组内按星数降序），再给每个仓库两个维度的标签——领域标签（如 `#agent`）与形态标签（框架/Skill/工具/库/模板/教程/清单/论文/资源站）。")

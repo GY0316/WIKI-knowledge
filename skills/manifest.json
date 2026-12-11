@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-11",
+  "budget": {
+    "max_enabled": 20,
+    "warn_ratio": 0.8
+  },
+  "hosts": {
+    "codex-user": "~/.codex/skills",
+    "agents-shared": "~/.agents/skills",
+    "claude-user": "~/.claude/skills",
+    "wikilife-project": "~/Documents/Code/WIKI-life/.agents/skills",
+    "wikiknowledge-project": "~/Documents/Code/WIKI-knowledge/.claude/skills"
+  },
+  "skills": [
+    {
+      "name": "lemo-opuscar",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/lemo-opuscar",
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "note": "代码制作短片，按风格库出片"
+    },
+    {
+      "name": "huashu-art-motion",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/huashu-art-motion",
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/alchaincyf/huashu-art-motion",
+      "note": "艺术与视频动画风格配方"
+    },
+    {
+      "name": "video-shotcraft",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/video-shotcraft",
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/Vincentwei1021/video-shotcraft",
+      "note": "产品视频镜头卡与音效"
+    },
+    {
+      "name": "mg-styles-15",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/mg-styles-15",
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/Vincentwei1021/mg-styles-15",
+      "note": "15 种 MG 风格短片"
+    },
+    {
+      "name": "dashi-animationstyle",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/dashi-animationstyle",
+      "source_kind": "local",
+      "origin_url": "",
+      "note": "待补来源"
+    },
+    {
+      "name": "wtt-code-video-studio",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/wtt-code-video-studio",
+      "source_kind": "local",
+      "origin_url": "",
+      "note": "待补来源"
+    },
+    {
+      "name": "xilo-opus-video",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/xilo-opus-video",
+      "source_kind": "local",
+      "origin_url": "",
+      "note": "待补来源"
+    },
+    {
+      "name": "find-skills",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["codex-user"],
+      "canonical": "~/.codex/skills/find-skills",
+      "source_kind": "upstream",
+      "origin_url": "https://skills.sh/",
+      "note": "技能发现入口；项目级副本应删除"
+    },
+    {
+      "name": "orca-cli",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["agents-shared"],
+      "canonical": "~/.agents/skills/orca-cli",
+      "source_kind": "host-bundled",
+      "origin_url": "",
+      "note": "随 Orca 安装与升级，不手工改"
+    },
+    {
+      "name": "orca-computer-use",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["agents-shared"],
+      "canonical": "~/.agents/skills/orca-computer-use",
+      "source_kind": "host-bundled",
+      "origin_url": "",
+      "note": "随 Orca 安装与升级，不手工改"
+    },
+    {
+      "name": "orchestration",
+      "state": "enabled",
+      "scope": "user",
+      "hosts": ["agents-shared"],
+      "canonical": "~/.agents/skills/orchestration",
+      "source_kind": "host-bundled",
+      "origin_url": "",
+      "note": "随 Orca 安装与升级，不手工改"
+    },
+    {
+      "name": "ingest",
+      "state": "enabled",
+      "scope": "project",
+      "hosts": ["wikiknowledge-project"],
+      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/ingest",
+      "source_kind": "project",
+      "origin_url": "",
+      "note": "本库专用，随仓库走"
+    },
+    {
+      "name": "query",
+      "state": "enabled",
+      "scope": "project",
+      "hosts": ["wikiknowledge-project"],
+      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/query",
+      "source_kind": "project",
+      "origin_url": "",
+      "note": "本库专用，随仓库走"
+    },
+    {
+      "name": "lint",
+      "state": "enabled",
+      "scope": "project",
+      "hosts": ["wikiknowledge-project"],
+      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/lint",
+      "source_kind": "project",
+      "origin_url": "",
+      "note": "本库专用，随仓库走"
+    },
+    {
+      "name": "evolve",
+      "state": "enabled",
+      "scope": "project",
+      "hosts": ["wikiknowledge-project"],
+      "canonical": "~/Documents/Code/WIKI-knowledge/.claude/skills/evolve",
+      "source_kind": "project",
+      "origin_url": "",
+      "note": "本库专用，随仓库走"
+    }
+  ]
+}

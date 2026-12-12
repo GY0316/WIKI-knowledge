@@ -19,3 +19,5 @@ __pycache__/
 
 # Skills 快照：不提交任何私钥材料（含上游测试夹具），本地原件保留
 raw/01-articles/skills-snapshots/**/tests/fixtures/tls/*.key
+# Skills：本机路径覆盖，不入公开库
+skills/hosts.local.json

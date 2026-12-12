@@ -286,3 +286,24 @@ type: log
 - 新建综合 1 篇：[[RK3588端侧AI方案]]，把硬件与软件两条视频合成一个方案——骨架图、规格取舍、延迟预算、场景匹配、demo 到产品的六项差距、复现清单。
 - 事实基线用瑞芯微官方规格与 Radxa/Firefly 的 RKLLM 部署文档对齐：视觉编码 ≈3.76 s、LLM 加载 ≈3.05 s 与视频 3.8 s / 5 s 量级吻合；补记 2026-03 RKNN3 SDK 对 LLM/VLM 改用 W4A16 G32 的时效性偏差。
 - 更新 `index.md`；在 [[gaps]] 登记功耗散热、连续稳定性、量化精度对照、视频流帧率等待补项。
+
+## [2026-12-11] lint | Skills 控制面闭环：编目、清单与体检
+
+- 新增 `scripts/skills_catalog.py` 与 `skills/catalog.json`：从 2026-12-05 快照编目 89 个唯一技能、7 个来源，记录 commit、路径、哈希与许可证；排除 `anthropics/skills/template`。
+- 重写 `skills_doctor.py` 与 `skills_sync.py`：修复 macOS 链接识别，支持 `$REPO` 与 `hosts.local.json`、`machines` 多机过滤、`managed_by`/`deploy` 归属；体检同时校验 catalog 与快照一致性。
+- 将 `skills/manifest.json` 对齐到本机：14 条失效路径清零；7 个视频技能标记为仅 Windows；cc-switch、Orca、skills CLI 管理的技能改为只登记不部署；项目技能改用 `$REPO`。
+- 修正 [[可复用Skills与MCP汇总]] 的文件数（`heygen` 368、`agent-browser` 742），并注明原始 `manifest.md` 是抓取前计数。
+- 体检结果：0 问题；`skills_sync.py --plan` 无待执行动作。
+
+## [2026-12-11] ingest | 工程绘图 Skills：archify 与 diagram-design
+
+- 用户提供三个 GitHub 源码包（`archify-main.zip`、`archify.zip`、`diagram-design-main.zip`），在临时目录解包检查，确认来源为 `tt-a1i/archify`（Apache-2.0，v3.3.5）与 `cathrynlavery/diagram-design`（MIT，v2.6）。
+- 新建 2026-12-11 稀疏快照：`archify/` + `archify-pr/`（517 files）与 `skills/diagram-design/`（341 files）；不保存文档站点、CI 与示例站；`manifest.md` 记录版本、许可证与“无 `.git`、commit unknown”的边界。
+- `catalog.json` 扩为多快照：92 个技能 / 9 个来源；`manifest.json` 新增 `archify`、`archify-pr`、`diagram-design` 三条，其中 archify 两条已链接到 `~/.claude/skills`，`diagram-design` 由 Claude 插件托管。
+- 在 [[可复用Skills与MCP汇总]] 补充两个绘图 Skill 的能力边界与选型建议；体检 0 问题。
+
+## [2026-12-12] query | Skills 管理策略
+
+- 新建 [[Skills管理策略]]，把四层结构、五种 owner、项目拖拽与系统安装两条通道、状态机、多机与宿主策略固化为策略页。
+- 明确 AI 与人的职责边界：人决定装不装、装在哪台机器、是否启用；AI 负责编目、维护清单、同步、体检与分组提交。
+- 与 [[可复用Skills与MCP汇总]] 互链，并在 `index.md` 增加入口；当前 92 个原件 / 9 个来源 / 20 条启用，体检 0 问题。

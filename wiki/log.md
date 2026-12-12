@@ -301,3 +301,9 @@ type: log
 - 新建 2026-12-11 稀疏快照：`archify/` + `archify-pr/`（517 files）与 `skills/diagram-design/`（341 files）；不保存文档站点、CI 与示例站；`manifest.md` 记录版本、许可证与“无 `.git`、commit unknown”的边界。
 - `catalog.json` 扩为多快照：92 个技能 / 9 个来源；`manifest.json` 新增 `archify`、`archify-pr`、`diagram-design` 三条，其中 archify 两条已链接到 `~/.claude/skills`，`diagram-design` 由 Claude 插件托管。
 - 在 [[可复用Skills与MCP汇总]] 补充两个绘图 Skill 的能力边界与选型建议；体检 0 问题。
+
+## [2026-12-12] query | Skills 管理策略
+
+- 新建 [[Skills管理策略]]，把四层结构、五种 owner、项目拖拽与系统安装两条通道、状态机、多机与宿主策略固化为策略页。
+- 明确 AI 与人的职责边界：人决定装不装、装在哪台机器、是否启用；AI 负责编目、维护清单、同步、体检与分组提交。
+- 与 [[可复用Skills与MCP汇总]] 互链，并在 `index.md` 增加入口；当前 92 个原件 / 9 个来源 / 20 条启用，体检 0 问题。

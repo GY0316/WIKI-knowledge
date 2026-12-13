@@ -35,7 +35,7 @@ type: log
 
 ## [2026-11-17] ingest | 抖音图文「不枉青春的体验清单」
 
-用户给了抖音图文链接（作者顾栀，8 张图，页面标注“内容由 AI 生成”）。`extract_video` 与正文抓取都只返回了文案，最终用浏览器打开笔记、取到 8 张图地址后逐张识读，转写全文存 `raw/03-transcripts/抖音-顾栀-不枉青春-2026-11-17.md`，原图存 `raw/assets/抖音-不枉青春-2026-11-17/`。生成来源页 [[抖音-顾栀-不枉青春（2026-11）]] 与综合页 [[不枉青春的体验清单]]（17 条按 5 维度重排，附成本视角与可信度提示）。
+用户给了抖音图文链接（作者顾栀，8 张图，页面标注“内容由 AI 生成”）。`extract_video` 与正文抓取都只返回了文案，最终用浏览器打开笔记、取到 8 张图地址后逐张识读，转写全文存 `raw/03-transcripts/抖音-顾栀-不枉青春-2026-11-17.md`，原图存 `raw/assets/抖音-不枉青春-2026-11-17/`。生成来源页「抖音-顾栀-不枉青春（2026-11）」与综合页「不枉青春的体验清单」（17 条按 5 维度重排，附成本视角与可信度提示）。两页后由用户主动删除。
 ## [2026-11-22] ingest | DDD模块边界与数据协作
 
 - 将已确认的开发经验整理为综合页：DDD与MVC的关系、模块化单体、主数据所有权、application层调用、服务事件传播及外部系统集成边界。
@@ -171,7 +171,7 @@ type: log
 ## [2026-11-26] lint | 补缺失来源页、修死链与孤儿页
 
 - 恢复 [[抖音-Nginx控制入口层（2026-11）]]：该页在 git 中存在、工作区却缺失，导致索引与 5 个页面出现 6 处死链；恢复后补与 [[Nginx的需求与实现原理]]、[[Nginx最小配置骨架]]、[[Nginx的架构定位与落地]] 的互链。
-- `规划清单` 更名为 [[不枉青春的体验清单]]：文件名与索引、来源页、日志里的双链名不一致，导致死链与「索引缺失」同时出现；标题与正文标题同步更新，历史保留（git mv）。
+- `规划清单` 更名为「不枉青春的体验清单」：文件名与索引、来源页、日志里的双链名不一致，导致死链与「索引缺失」同时出现；标题与正文标题同步更新，历史保留（git mv）。该综合页后由用户主动删除，不再恢复。
 - `scripts/lint.py` 跳过 `![[x.webp]]` 一类附件嵌入，避免把图片误判为死链。
 - 孤儿页补入链：[[招聘重点筛选逻辑]] ← [[Agent开发工程师技能树]]；[[抖音-现代AI全栈技术全景图（2026-11）]] ← [[技术栈学习地图]]。
 - 复跑 lint：死链、孤儿页、索引缺失全部归零。
@@ -307,3 +307,54 @@ type: log
 - 新建 [[Skills管理策略]]，把四层结构、五种 owner、项目拖拽与系统安装两条通道、状态机、多机与宿主策略固化为策略页。
 - 明确 AI 与人的职责边界：人决定装不装、装在哪台机器、是否启用；AI 负责编目、维护清单、同步、体检与分组提交。
 - 与 [[可复用Skills与MCP汇总]] 互链，并在 `index.md` 增加入口；当前 92 个原件 / 9 个来源 / 20 条启用，体检 0 问题。
+
+## [2026-12-12] sync | GitHub 星标与关注列表
+
+- 抓取 GitHub 公开 API：GET /users/GY0316/starred（149 个星标）与 GET /users/GY0316/following（4 个关注账号）。
+- 与 2026-12-04 快照对比：新增 24 个、移除 10 个，总数 135 → 149；关注列表不变。
+- 新增方向集中在 FFmpeg 视频工具链、本地推理引擎、设计评审/人格化 skills、设计资源清单与 3D 建模引擎。
+- 更新 [[GitHub 星标仓库总览]] 与 [[GitHub 星标快照 2026-12]]，并同步 wiki/index.md 的条数。
+
+## [2026-12-12] ingest | OfficeCLI：面向 agent 的 Office 命令行
+
+- 新建工具实体页 [[OfficeCLI]]：核验 `iOfficeAI/OfficeCLI` 仓库、Apache-2.0 许可证、`v1.0.164`（2026-12-07）与单文件二进制安装方式。
+- 明确回答“是否需要安装”：需要装 `officecli` 二进制；不需要装 Microsoft Office，也不需要额外 .NET 运行时。MCP 与 Skill 都依附于该二进制。
+- 在 [[可复用Skills与MCP汇总]] 新增「CLI 清单」记录格式与首条候选，把 OfficeCLI 同时登记为 CLI、内置 MCP server 和内置 Skill，避免重复建三条能力。
+- 记录关键边界：会直接改写 `.docx` / `.xlsx` / `.pptx`，批量操作前保留原件并跑 `validate`；默认联网检查更新，企业环境应关闭自动更新或走内部镜像。
+- 状态标为「待安装验证」：本机当前未安装 `officecli`，尚未做真实 PPT/Word 生成与 MCP 注册验收。
+
+## [2026-12-12] sync | 星标清理：149 → 140
+
+- 重新抓取 GitHub 公开 API，当前星标 140 个、关注 4 个；新快照存 `raw/01-articles/github-stars-2026-12-12-2.json` 与 `github-following-2026-12-12-2.json`。
+- 相对同日早间 149 个：新增 1 个（`unslothai/unsloth`），取消 10 个（`free-claude-code`、`FFmpegFreeUI`、`OpenCut`、`ffmpeg-kit`、`ddns-go`、`Concat`、`UniXNU`、`nvdriver`、`t3code`、`Awesome-FL`）。
+- 按用户要求，已取消项不再出现在 [[GitHub 星标仓库总览]] 的分类清单中，只在 [[GitHub 星标快照 2026-12]] 与本日志保留差异记录。
+- 分类由 15 组扩为 16 组，新增「模型训练、微调与本地推理」，收纳 `unsloth`、`basalt`、`splash`、`Strata`。
+- 重新生成总览：140 个仓库 / 16 组 / 9 种形态；当前仍有 1 个已归档仓库 `lipangit/JiaoZiVideoPlayer`。
+
+## [2026-12-13] sync | 星标清理：140 → 128
+
+- 重新抓取 GitHub 公开 API，当前星标 128 个、关注 4 个；新快照存 `raw/01-articles/github-stars-2026-12-13.json` 与 `github-following-2026-12-13.json`。
+- 相对 12-12 晚间 140 个：无新增，取消 12 个（`FFmpeg/FFmpeg`、`Federated-Learning-with-Differential-Privacy`、`aily-blockly`、`claude-code-templates`、`pi`、`Academic_Smart_Contract_Papers`、`naive-ui-admin`、`vue-manage-system`、`andrej-karpathy-skills`、`deep-gradient-compression`、`60s`、`vue-naive-admin`）。
+- 已取消项继续从 [[GitHub 星标仓库总览]] 分类清单中移除，只在 [[GitHub 星标快照 2026-12]] 与本日志保留记录。
+- 重新生成总览：128 个仓库 / 16 组 / 9 种形态；`JiaoZiVideoPlayer` 仍为唯一已归档星标。
+
+## [2026-12-13] ingest | Taste Skill 快照入库
+
+- 稀疏克隆 `Leonxlnx/taste-skill`（commit `952435f63acece7d2fcb4b4d3c1786c1c43603e0`），保存 `skills/taste-skill/`、`LICENSE`、`README.md`、`CHANGELOG.md` 到 `raw/01-articles/skills-snapshots/2026-12-13/publishers/Leonxlnx/taste-skill/`。
+- 快照 1,634 files / 35.1MB；`SKILL.md` 版本 `tasteskill 2.5.1`；MIT；运行需 Node 22+ 与 Chrome/Edge/Chromium。
+- 在 [[可复用Skills与MCP汇总]] 增加 2026-12-13 条目，并明确边界：适合官网/落地页，不是 React 组件库，不接管 Ant Design 后台。
+- `skills/catalog.json` 重新生成：93 个技能 / 10 个来源；`skills/manifest.json` 增加 `design-taste-frontend` candidate，`deploy: false`，未部署到任何宿主。
+
+## [2026-12-13] chore | Skills 多机身份区分
+
+- 共享清单继续使用 `skills/manifest.json`；本机身份改由 `skills/machine.local.json` 提供，本机路径覆盖继续放 `skills/hosts.local.json`。
+- `skills/*.local.json` 统一加入 `.gitignore`，避免不同电脑的本机路径和机器 ID 被提交到共享仓库。
+- `machines` 现在同时接受操作系统名（`windows`/`mac`/`linux`）和具体机器 ID；两台同为 Windows 的电脑可用 `gy-desktop`、`windows-laptop` 区分。
+- `skills_doctor.py` 开头会打印本机机器 ID 与平台，便于核对当前体检的是哪台电脑；本机已建立 `gy-desktop`，不进入 Git。
+
+## [2026-12-13] sync | 星标清理：128 → 122
+
+- 按用户新一批清理结果重新抓取 GitHub 公开 API，当前星标 122 个、关注 4 个；新快照存 `raw/01-articles/github-stars-2026-12-13-2.json` 与 `github-following-2026-12-13-2.json`。
+- 相对同日第一轮 128 个：取消 7 个（`JiaoZiVideoPlayer`、`PlasticityMCP`、`supabase`、`create-t3-app`、`multica`、`moli`、`GitNexus`），新增 1 个（`motiondivision/motion`）。
+- 已取消项从 [[GitHub 星标仓库总览]] 分类清单中移除，只在 [[GitHub 星标快照 2026-12]] 与本日志保留差异记录。
+- 重新生成总览：122 个仓库 / 16 组 / 9 种形态；当前已无归档星标。

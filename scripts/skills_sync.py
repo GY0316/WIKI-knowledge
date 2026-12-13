@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "skills" / "manifest.json"
 LOCAL_HOSTS = ROOT / "skills" / "hosts.local.json"
+LOCAL_MACHINE = ROOT / "skills" / "machine.local.json"
 REPARSE_POINT = 0x400
 PLATFORM = {"darwin": "mac", "win32": "windows"}.get(sys.platform, "linux")
 
@@ -121,9 +122,23 @@ def copy_tree(source, target):
     shutil.copytree(str(source), str(target))
 
 
+def machine_id():
+    """返回本机稳定 ID；没有本地身份文件时退回操作系统名。"""
+    if not LOCAL_MACHINE.is_file():
+        return PLATFORM
+    try:
+        data = json.loads(LOCAL_MACHINE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return PLATFORM
+    return str(data.get("id") or PLATFORM).strip() or PLATFORM
+
+
+MACHINE_ID = machine_id()
+
+
 def applies(entry):
     machines = entry.get("machines")
-    return not machines or PLATFORM in machines
+    return not machines or PLATFORM in machines or MACHINE_ID in machines
 
 
 def load_hosts(data):

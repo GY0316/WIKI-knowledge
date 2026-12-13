@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_JSON = ROOT / "raw" / "01-articles" / "github-stars-2026-11-15.json"
+DEFAULT_JSON = ROOT / "raw" / "01-articles" / "github-stars-2026-12-13-2.json"
 OUT = ROOT / "wiki" / "syntheses" / "GitHub 星标仓库总览.md"
 
 # 分类组（顺序即页面顺序）
@@ -35,24 +35,19 @@ GROUPS = [
     ("G13", "资源清单、独立开发者与内容生态", "“清单的清单”，用来发现新项目，本身不含技术实现。"),
     ("G14", "桌面工具、Office 与系统增强", "提升单人效率的成品工具，其中 OfficeCLI 是少见的“给 agent 用的 Office”。"),
     ("G15", "网络与自托管运维", "把服务跑在自己的机器上：DDNS、部署平台这类“装了就一直后台运行”的小工具。"),
+    ("G16", "模型训练、微调与本地推理", "从训练加速到本地推理，关注显存、吞吐和消费级硬件上的可运行性。"),
 ]
 
 # (仓库全名, 组, 形态, 标签[], 一句话定位)
 MAPPING = [
     # G1 智能体框架与运行时
     ("deepseek-ai/dsh-superagent-prototype", "G1", "框架", ["agent", "multi-agent"], "更自主的多 agent 系统原型，看它怎么定义 agent 的自治边界"),
-    ("earendil-works/pi", "G1", "框架", ["agent", "cli"], "把统一 LLM API、agent loop、TUI 打包成一套工具包"),
     ("stablyai/orca", "G1", "工具", ["agent", "orchestration"], "用自有订阅批量跑 Claude Code/Codex，桌面+移动+远程运行时"),
-    ("FoundationAgents/OpenManus", "G1", "框架", ["agent", "opensource"], "开源通用 agent 框架，Manus 思路的公开实现"),
-    ("HKUDS/nanobot", "G1", "框架", ["agent", "personal-assistant"], "轻量自托管个人助理，接 Telegram/Discord 等聊天入口"),
-    ("HKUDS/DeepTutor", "G1", "工具", ["agent", "education"], "多 agent + RAG 的终身个性化 AI 导师"),
     ("HKUDS/CLI-Anything", "G1", "工具", ["agent", "cli"], "让所有软件变成 agent 可直接调用的 CLI"),
     # G2 Agent Skills 与提示工程
-    ("multica-ai/andrej-karpathy-skills", "G2", "Skill", ["agent-skills", "prompt"], "单个 CLAUDE.md 修正 Claude Code 的常见坏习惯（源自 Karpathy 的观察）"),
     ("anthropics/skills", "G2", "Skill", ["agent-skills", "official"], "Anthropic 官方 Agent Skills 公共仓库，学习 skill 写法的基准"),
     ("mattpocock/skills", "G2", "Skill", ["agent-skills", "engineering"], "一线工程师 .agents 目录里的实战 skills"),
     ("addyosmani/agent-skills", "G2", "Skill", ["agent-skills", "engineering"], "面向 AI 编程 agent 的生产级工程 skills"),
-    ("DietrichGebert/ponytail", "G2", "Skill", ["agent-skills", "prompt"], "让 agent 像最懒的资深工程师那样写“最少但够用”的代码（YAGNI）"),
     ("Leonxlnx/taste-skill", "G2", "Skill", ["agent-skills", "design"], "给编程 agent 审美：艺术指导 + 参考图 + 浏览器自检，专治“AI 味页面”"),
     ("op7418/guizang-ppt-skill", "G2", "Skill", ["agent-skills", "ppt"], "生成 HTML 幻灯片的 skill，杂志风/瑞士排版 + WebGL 放映"),
     ("cathrynlavery/diagram-design", "G2", "Skill", ["agent-skills", "diagram"], "45 种图表类型的编辑级图表设计 skill（HTML+SVG，不用 Mermaid）"),
@@ -61,15 +56,10 @@ MAPPING = [
     ("kangarooking/cangjie-skill", "G2", "Skill", ["agent-skills", "knowledge-distillation"], "把书、长视频、播客蒸馏成可执行 Agent Skills"),
     # G3 AI 编程工具链与模型网关
     ("farion1231/cc-switch", "G3", "工具", ["ai-coding", "provider-management"], "Claude Code / Codex / OpenCode 等多引擎配置与供应商一键切换"),
-    ("zhukunpenglinyutong/desktop-cc-gui", "G3", "工具", ["ai-coding", "desktop"], "多引擎 AI 编程桌面客户端（Tauri）"),
-    ("ZyphrZero/kiro.rs", "G3", "工具", ["ai-coding", "client"], "Rust 实现的 Kiro 客户端"),
     ("warpdotdev/warp", "G3", "工具", ["terminal", "ai-coding"], "从终端长出来的 agentic 开发环境"),
-    ("cheaper-inference/OmniRoute", "G3", "工具", ["gateway", "llm"], "单端点聚合 375 家供应商的 MIT 网关，带回退与 token 压缩"),
-    ("davila7/claude-code-templates", "G3", "工具", ["ai-coding", "registry"], "Claude Code 组件（agents/commands/skills/hooks/MCP）注册表与 CLI"),
     # G4 代码智能与知识库
     ("Graphify-Labs/graphify", "G4", "工具", ["knowledge-graph", "code-intelligence"], "代码库+文档+SQL+PDF 建成可查询知识图谱，本地 AST 解析、无向量库"),
     ("colbymchenry/codegraph", "G4", "工具", ["knowledge-graph", "code-intelligence"], "随代码变更自动同步的预索引代码图谱，省 token、全程本地"),
-    ("abhigyanpatwari/GitNexus", "G4", "工具", ["code-intelligence", "tool"], "零服务端的代码智能引擎"),
     ("nashsu/llm_wiki", "G4", "工具", ["llm-wiki", "knowledge-management"], "LLM 增量维护持久 wiki 的桌面应用——本知识库的同类实现"),
     # G5 MCP、检索与数据采集
     ("PrefectHQ/fastmcp", "G5", "框架", ["mcp", "python"], "Pythonic 的 MCP server/client 框架"),
@@ -91,12 +81,10 @@ MAPPING = [
     ("2025Emma/vibe-coding-cn", "G6", "教程", ["vibe-coding", "learning"], "Vibe Coding 中文资料（仓库无描述，按名称与主题归类，待核实）"),
     # G7 前端、UI 与动效可视化
     ("greensock/GSAP", "G7", "库", ["animation", "frontend"], "现代 Web 动画库的标杆"),
+    ("motiondivision/motion", "G7", "库", ["animation", "react", "frontend"], "Framer Motion 的后继，React/JS 声明式动画库"),
     ("juliangarnier/anime", "G7", "库", ["animation", "frontend"], "轻量 JavaScript 动画引擎"),
     ("DavidHDev/react-bits", "G7", "库", ["react", "ui", "animation"], "最大的动效/交互 React 组件库"),
     ("TailAdmin/tailadmin-free-tailwind-dashboard-template", "G7", "模板", ["tailwind", "template"], "Tailwind 后台仪表盘模板，组件齐全"),
-    ("jekip/naive-ui-admin", "G7", "模板", ["vue", "admin"], "Vue3 + Naive UI 企业级中后台方案，含按钮级权限"),
-    ("zclzone/vue-naive-admin", "G7", "模板", ["vue", "admin"], "轻量 Vue3 + Pinia + UnoCSS 后台模板"),
-    ("lin-xin/vue-manage-system", "G7", "模板", ["vue", "admin"], "Vue3 + Element Plus 后台管理系统"),
     ("justjavac/wechat-miniapp-radar", "G7", "工具", ["miniapp", "tool"], "小程序选型、趋势追踪与迁移诊断"),
     # G8 全栈脚手架与后端模板
     ("fastapi/full-stack-fastapi-template", "G8", "模板", ["fastapi", "fullstack"], "FastAPI + React + SQLModel + Docker 官方全栈模板"),
@@ -120,10 +108,6 @@ MAPPING = [
     ("index-tts/index-tts", "G10", "库", ["tts", "audio"], "工业级零样本可控 TTS，支持跨语种与音色克隆"),
     ("aoguai/LiYing", "G10", "工具", ["image", "automation"], "照相馆证件照后期全流程自动化（换底/裁剪/排版/压缩）"),
     # G11 学术论文、算法与安全
-    ("youngfish42/Awesome-FL", "G11", "清单", ["academic", "federated-learning"], "联邦学习论文/框架/数据集全景清单，持续更新"),
-    ("Yangfan-Jiang/Federated-Learning-with-Differential-Privacy", "G11", "论文", ["academic", "privacy"], "差分隐私联邦学习的 PyTorch 实现"),
-    ("synxlin/deep-gradient-compression", "G11", "论文", ["academic", "distributed-training"], "ICLR'18 深度梯度压缩：分布式训练省通信带宽"),
-    ("hzysvilla/Academic_Smart_Contract_Papers", "G11", "清单", ["academic", "blockchain"], "智能合约学术论文清单"),
     ("the-web3/cryptography", "G11", "教程", ["cryptography", "learning"], "人人能懂的密码学教程"),
     ("ctf-wiki/ctf-wiki", "G11", "教程", ["security", "wiki"], "CTF 知识 wiki：crypto/pwn/re/web/misc"),
     # G12 金融投研、量化与加密资产
@@ -138,30 +122,16 @@ MAPPING = [
     ("timqian/chinese-independent-blogs", "G13", "清单", ["indie", "blog"], "中文独立博客列表"),
     ("1c7/chinese-independent-developer", "G13", "清单", ["indie", "content"], "中国独立开发者项目列表"),
     ("easychen/opc-methodology", "G13", "教程", ["indie", "book"], "《一人企业方法论》第二版"),
-    ("vikiboss/60s", "G13", "工具", ["api", "tool"], "免费聚合 API：热搜、金价油价、天气、翻译、壁纸"),
     ("dhamaniasad/awesome-postgres", "G13", "清单", ["database", "awesome-list"], "PostgreSQL 生态资源清单"),
     # G14 桌面工具、Office 与系统增强
     ("iOfficeAI/OfficeCLI", "G14", "工具", ["office", "cli", "agent"], "给 agent 用的 Office 套件 CLI：读写 Word/Excel/PPT，免装 Office"),
     ("oblien/openship", "G15", "工具", ["devops", "self-hosted"], "自托管部署平台"),
-    ("OpenCut-app/OpenCut", "G14", "工具", ["video", "tool"], "开源 CapCut 替代，浏览器内视频剪辑"),
-    ("Ebullioscopic/Atoll", "G14", "工具", ["macos", "desktop"], "macOS 上的灵动岛"),
     ("CorentinTh/it-tools", "G14", "工具", ["tool", "developer-tools"], "开发者在线小工具集合，UX 出色"),
     ("DevToys-app/DevToys", "G14", "工具", ["tool", "desktop"], "开发者瑞士军刀，跨平台桌面工具箱"),
-    ("ailyProject/aily-blockly", "G14", "工具", ["iot", "ide"], "硬件开发 AI IDE：Arduino / ESP32 / STM32 / MicroPython"),
     # G15 网络与自托管运维
-    ("jeessy2/ddns-go", "G15", "工具", ["ddns", "network", "self-hosted"], "单文件 DDNS 客户端：把动态公网 IP 自动更新到阿里云/腾讯云/Cloudflare 等解析"),
     # 2026-12-04 新增星标
-    ("nvdriver/nvdriver", "G15", "工具", ["gpu", "system"], "GPU 系统软件项目（描述暂缺，按仓库名归类）"),
-    ("wrong-nebula/forma", "G10", "框架", ["3d", "mcp", "agent"], "纯 Rust 的无头 Blender/3D B-rep 建模引擎，带 CLI 与 MCP"),
-    ("lenzhang/UniXNU-xiaomipad8pro", "G15", "教程", ["xnu", "uefi", "mobile"], "小米平板 8 Pro 的 UniXNU/UEFI 设备仓库"),
-    ("flyhero/antumi", "G1", "工具", ["agent", "orchestration", "mcp"], "多 Agent 工作台，支持额度、并行任务与 agent 委派"),
     ("t8y2/dbx", "G14", "工具", ["database", "mcp", "tool"], "支持 100+ 数据库的跨平台客户端，含桌面、CLI 与 MCP"),
-    ("supabase/supabase", "G8", "框架", ["database", "fullstack"], "面向 Web、移动和 AI 应用的 Postgres 开发平台"),
     ("heygen-com/hyperframes", "G2", "Skill", ["video", "agent-skills", "animation"], "用 HTML/MCP 编辑和生成视频的开源 AI 视频编辑器"),
-    ("t3-oss/create-t3-app", "G8", "模板", ["nextjs", "typescript", "fullstack"], "TypeScript 类型安全的 Next.js 全栈启动模板"),
-    ("pingdotgg/t3code", "G3", "工具", ["ai-coding", "agent-orchestration"], "从任意电脑或手机控制 Claude Code、Codex 等 agent"),
-    ("multica-ai/multica", "G1", "工具", ["agent", "task-board", "self-hosted"], "人类与 AI coding agent 共用的共享任务板"),
-    ("Alishahryar1/free-claude-code", "G3", "工具", ["ai-coding", "harness"], "跨终端、IDE 和浏览器使用多种 coding harness 的入口"),
     ("public-apis/public-apis", "G13", "清单", ["api", "awesome-list"], "免费公开 API 的大型聚合清单"),
     ("github/spec-kit", "G6", "工具", ["spec-driven", "engineering"], "帮助团队启动 SDD 或其他工程流程的工具包"),
     ("Fission-AI/OpenSpec", "G6", "框架", ["spec-driven", "ai-engineering"], "面向 AI 编程助手的 spec-driven development 工具"),
@@ -174,10 +144,8 @@ MAPPING = [
     ("yikart/AiToEarn", "G13", "工具", ["automation", "mcp", "social-media"], "面向内容发布与多平台自动化的 AI 工具"),
     ("OpenMOSS/MOSS-VL", "G10", "框架", ["video", "vlm", "multimodal"], "开源 11B 长视频与实时视频理解模型系列"),
     ("TencentCloud/TencentDB-Agent-Memory", "G4", "工具", ["memory", "knowledge-graph", "agent"], "把对话、文档和代码转成可治理的 Chat/Skill/Wiki/Code-Graph 记忆资产"),
-    ("jub0t/Concat", "G14", "工具", ["video", "editing", "self-hosted"], "开源 CapCut 替代，支持离线与自动视频编辑"),
     ("yetone/magpie", "G3", "工具", ["gateway", "ai-coding", "subscription"], "聚合多个 coding 订阅计划并按额度自动切换"),
     ("deepseek-ai/deepseek-harness", "G1", "框架", ["agent", "plugin", "dsh"], "DeepSeek Harness 的插件化 agent 入口"),
-    ("lexmount/moli", "G5", "框架", ["browser", "agent", "scraping"], "面向 AI agent 的轻量高兼容无头浏览器"),
     ("storytold/artcraft", "G10", "工具", ["3d", "video", "image"], "面向艺术家、设计师和影视创作者的 AI 创作引擎"),
     ("geekan/HowToLiveLonger", "G13", "教程", ["health", "learning"], "面向程序员的长寿与健康指南"),
     ("eternity4719/HowToLiveBetter", "G13", "教程", ["health", "finance", "learning"], "高性价比人生指南，覆盖健康、理财、法律与职业"),
@@ -190,6 +158,27 @@ MAPPING = [
     ("CursorTouch/Windows-MCP", "G5", "工具", ["mcp", "windows", "automation"], "用于 Windows computer use 的 MCP server"),
     ("sherlock-project/sherlock", "G11", "工具", ["osint", "security", "tool"], "按用户名跨社交网络检索账号"),
     ("chartdb/chartdb", "G8", "工具", ["database", "visualization", "schema"], "通过查询生成数据库 ER 图和迁移设计"),
+    # 2026-12-12 新增星标
+    ("wrong-nebula/sculta", "G10", "框架", ["3d", "mcp", "agent"], "1.2 MB 纯 Rust 3D 建模引擎，B-rep + CLI + MCP，无头 Blender 的轻量替代"),
+    ("kajisho5/ffmpeg-skill", "G2", "Skill", ["agent-skills", "video", "ffmpeg", "mcp"], "给 coding agent 的本地视频编辑 skill：41 个 FFmpeg 工具 + MCP"),
+    ("elementalsouls/Claude-BugHunter", "G2", "Skill", ["agent-skills", "security"], "Claude Code 安全审计 skill 包：85 个 skill、16 个命令"),
+    ("tmstack/awesome-persona-skills", "G2", "Skill", ["agent-skills", "persona"], "同事/老板/前任等人格化 skill 合集，观察 prompt 人格化的玩法"),
+    ("dickwu/apple-design-skill", "G2", "Skill", ["agent-skills", "design", "ui"], "按 Apple HIG 审 UI 的跨平台设计评审 skill"),
+    ("0kzh/glisse", "G7", "库", ["ui", "web", "glass"], "把 iOS 26 Liquid Glass 效果搬到 Web"),
+    ("kkroening/ffmpeg-python", "G10", "库", ["ffmpeg", "python", "video"], "FFmpeg 的 Python 绑定，适合脚本化转码与复杂滤镜"),
+    ("ffmpegwasm/ffmpeg.wasm", "G10", "库", ["ffmpeg", "wasm", "browser"], "浏览器内跑 FFmpeg，前端音视频处理无需上传"),
+    ("FFmpeg-Builds/FFmpeg-Builds", "G10", "工具", ["ffmpeg", "build"], "FFmpeg 官方 Windows/Linux 构建产物索引"),
+    ("xufuji456/FFmpegAndroid", "G10", "教程", ["ffmpeg", "android", "video"], "Android 端 FFmpeg 实战：裁剪、水印、转码、推流"),
+    ("shy3130/tick-stock-panel", "G12", "工具", ["quant", "a-share", "self-hosted"], "自托管 A 股量化工作台：策略、监控、回测、LLM 复盘"),
+    ("goabstract/Awesome-Design-Tools", "G13", "清单", ["design", "awesome-list"], "设计工具与插件的大型清单"),
+    ("DovAmir/awesome-design-patterns", "G13", "清单", ["design-patterns", "awesome-list"], "软件与架构设计模式清单"),
+    ("VoltAgent/awesome-design-md", "G13", "清单", ["design", "agent", "awesome-list"], "各品牌 DESIGN.md 合集，丢给 coding agent 生成同款 UI"),
+    ("XiaoYouChR/Ghost-Downloader-3", "G14", "工具", ["download", "desktop"], "跨平台多线程下载器，支持浏览器接管与插件"),
+    ("jesdga95/basalt", "G16", "工具", ["inference", "local", "nvidia"], "面向 NVIDIA Blackwell 优化的本地推理引擎"),
+    ("incoai/splash", "G16", "工具", ["inference", "local", "apple"], "面向 Apple Silicon 的本地推理引擎"),
+    ("Niko1221/Strata", "G16", "工具", ["inference", "local", "hardware"], "消费级硬件一键跑大模型的推理引擎，覆盖 Intel/AMD/NVIDIA/Apple"),
+    ("unslothai/unsloth", "G16", "框架", ["llm", "fine-tuning", "training"], "开源 LLM 微调与强化学习库，主打显存优化和训练提速"),
+    ("ashishps1/awesome-system-design-resources", "G6", "清单", ["system-design", "interview"], "系统设计学习与面试资源清单"),
 ]
 
 
@@ -253,7 +242,7 @@ def main() -> int:
     w("---")
     w("title: GitHub 星标仓库总览")
     w("type: synthesis")
-    w("date: 2026-12-04")
+    w("date: 2026-12-13")
     w("tags: [github-stars, 资源盘点, agent, agent-skills, 学习资源]")
     w("sources:")
     w(f"  - {src.relative_to(ROOT).as_posix()}")
@@ -273,10 +262,10 @@ def main() -> int:
     w("")
     w("## 数据与方法")
     w("")
-    w("- 数据源：GitHub 公开 API `GET /users/GY0316/starred`，抓取时间 2026-12-04，快照存于 "
-        f"`{src.relative_to(ROOT).as_posix()}`，字段与口径见 [[GitHub 星标快照 2026-11]]。")
+    w("- 数据源：GitHub 公开 API `GET /users/GY0316/starred`，抓取时间 2026-12-13，快照存于 "
+    f"`{src.relative_to(ROOT).as_posix()}`，字段与口径见 [[GitHub 星标快照 2026-12]]。")
     w("- 口径：仅包含**公开**星标仓库；GitHub 私有星标、以及用户在网页端自建的 star 列表（Lists）不在 API 返回里，因此本表不含“用户自己的分组标签”。")
-    w("- 分类方式：先按**主题**分 14 组（组内按星数降序），再给每个仓库两个维度的标签——领域标签（如 `#agent`）与形态标签（框架/Skill/工具/库/模板/教程/清单/论文/资源站）。")
+    w(f"- 分类方式：先按**主题**分 {len(GROUPS)} 组（组内按星数降序），再给每个仓库两个维度的标签——领域标签（如 `#agent`）与形态标签（框架/Skill/工具/库/模板/教程/清单/论文/资源站）。")
     w("- “定位”一列是根据仓库名、描述与 topics 写的一句话判断，不是仓库的官方介绍；描述缺失的仓库已单独标注。")
     w("")
     w("## 按项目形态分布")
@@ -333,8 +322,8 @@ def main() -> int:
       "用图谱替代向量库的路线——本库 AGENTS.md 明确“不做向量检索”，这两者提供了另一种“确定性 + 可解释边”的参照。")
     w("- [kangarooking/cangjie-skill](https://github.com/kangarooking/cangjie-skill)：把书/长视频/播客蒸馏成 skill，"
       "与 ingest 的产出目标（可复用的知识页）相近，可借鉴它的蒸馏模板。")
-    w("- [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills)、"
-      "[anthropics/skills](https://github.com/anthropics/skills)：本仓库 `CLAUDE.md/AGENTS.md` 的写法可直接对标这两处。")
+    w("- [anthropics/skills](https://github.com/anthropics/skills)、"
+      "[mattpocock/skills](https://github.com/mattpocock/skills)：本仓库 `CLAUDE.md/AGENTS.md` 的写法可直接对标这两处。")
     w("- [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book)、[datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents)："
       "后续 ingest agent 主题时的首选读物（成体系、有代码）。")
     w("")

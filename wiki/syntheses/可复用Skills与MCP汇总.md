@@ -9,11 +9,11 @@ sources:
 
 # 可复用Skills与MCP汇总
 
-> 用于收集网上发现的 Skills、MCP Server 和相关能力包，支持快速讨论、评审和导入其他项目。本文只保存可公开、可分享的技术信息；账号、令牌、个人数据和私有服务地址不得写入本页。
+> 用于收集网上发现的 Skills、MCP Server、CLI 工具和相关能力包，支持快速讨论、评审和导入其他项目。本文只保存可公开、可分享的技术信息；账号、令牌、个人数据和私有服务地址不得写入本页。
 
 ## 使用方式
 
-1. 发现候选项目后，先填写「Skills 清单」或「MCP 清单」的最小记录。
+1. 发现候选项目后，先判断它属于「Skills 清单」「MCP 清单」还是「CLI 清单」，再填写最小记录。
 2. 记录来源仓库、官方文档和适配的 Agent/Harness；不确定的能力先标为待验证，不要当作结论。
 3. 导入项目前检查安装方式、权限、网络出口、依赖、版本和许可证。
 4. 本地试运行通过后，在「验收记录」补充证据，再把状态改成「可复用」。
@@ -121,6 +121,31 @@ MCP 记录关注“接入了什么外部工具或数据源”，不要只记一�
 - 依赖包、镜像和供应链来源是否可信？许可证是否允许目标项目使用？
 - 与 Skill 的关系是什么：Skill 负责流程，MCP 负责连接外部能力，二者不要重复登记。
 
+## CLI 清单
+
+### 候选记录格式
+
+CLI 记录关注“装了什么命令、能读写什么、是否需要联网或凭据”，不要把普通脚本或一次性命令当成可复用 CLI。
+
+| 名称 | 用途 / 触发场景 | 安装方式 | 依赖与权限 | 输入 / 输出 | 来源 | 适配 Agent | 状态 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 待填写 | 做什么、何时触发 | 二进制 / npm / pip / brew / 容器 | 运行时、网络、文件/命令权限 | 文件格式、JSON/文本、是否写盘 | 仓库或文档 | Codex / Claude Code / OpenCode / Orca 等 | 待研究 | 版本、许可证、安全记录 |
+
+### 已发现候选
+
+| 名称 | 用途 / 触发场景 | 安装方式 | 依赖与权限 | 输入 / 输出 | 来源 | 适配 Agent | 状态 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| OfficeCLI | 让 agent 创建、读取、修改、校验 Word / Excel / PowerPoint；适合报告、PPT、表格流水线 | Windows：官方 PowerShell 脚本 / Scoop / npm；macOS/Linux：脚本 / Homebrew / npm | 单文件二进制，内置 .NET；无需 Office；会读写本地文档，默认联网检查更新 | `.docx` / `.xlsx` / `.pptx`；支持 JSON、HTML、PNG 预览与批量命令 | [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | 通用 CLI；内置 MCP 与 Skill，可接 Claude Code、Cursor、VS Code、LM Studio、OpenCode 等 | 待安装验证 | Apache-2.0；v1.0.164；约 33.6 MB（Windows x64）；能力边界见 [[OfficeCLI]] |
+
+### CLI 评审问题
+
+- 它是独立二进制、包管理器安装，还是必须依附某个桌面软件？
+- 是否把数据发往云端？能否离线运行？默认是否自动更新？
+- 命令会读哪些目录、写哪些文件、是否需要管理员权限？
+- 输出是否稳定支持 JSON？错误码和退出码是否可编排？
+- 与 Skill、MCP 的关系是什么：CLI 是执行层，Skill 是流程说明，MCP 是协议适配，不要重复登记成三条独立能力。
+- 许可证是否允许在公司内部使用、修改和再分发？
+
 ## 导入到其他项目的检查单
 
 ### Skill 导入
@@ -180,6 +205,17 @@ MCP 记录关注“接入了什么外部工具或数据源”，不要只记一�
 | `tt-a1i/archify` | `archify`、`archify-pr` | 3.3.5 / 3.3 | 517 files / 24MB | Apache-2.0 | 架构、流程、时序、数据流、ERD、状态、树、时间线、瀑布图；独立 HTML，支持导出与故事视频 |
 | `cathrynlavery/diagram-design` | `diagram-design` | 2.6 | 341 files / 6.7MB | MIT | 54 种工程/商业图表，编辑设计风格；自包含 HTML/SVG/PNG，支持 draw.io/Mermaid/Excalidraw/PlantUML 导入 |
 
+### 2026-12-13 增补
+
+| 发布方 / 仓库 | Skill | 版本 | 快照规模 | 许可证 | 用途 |
+|---|---|---:|---:|---|---|
+| `Leonxlnx/taste-skill` | `design-taste-frontend` | 2.5.1 | 1,634 files / 35.1MB | MIT | 公司官网与落地页的审美、排版、动效与浏览器验收；不是 React 组件库，也不接管 AntD 后台 |
+
+- 快照 commit：`952435f63acece7d2fcb4b4d3c1786c1c43603e0`；保存 `skills/taste-skill/` 运行目录、`LICENSE`、`README.md`、`CHANGELOG.md`。
+- 运行需要 Node 22+ 与 Chrome/Edge/Chromium；`ffmpeg` 可选，用于 WebP 与照片裁切；无需 API Key。
+- 已编目为 candidate，未部署到任何宿主；当前 `skills/catalog.json` 为 93 个技能 / 10 个来源。
+- 边界：适合首页、产品页、定价页、登录页；不适合表格、表单、权限等 Ant Design 管理台主体。
+
 ### 两个绘图 Skill 的边界
 
 | 维度 | `archify` | `diagram-design` |
@@ -201,7 +237,7 @@ MCP 记录关注“接入了什么外部工具或数据源”，不要只记一�
 
 ## 尚存的缺口 / 待研究
 
-- 已备份 7 个公开 Skills 系列原件；`ui-taste`、`ai-video-generation`、`grill-with-docs` 仍需唯一来源核验。
+- 已备份 10 个公开 Skills 系列原件；`ui-taste`、`ai-video-generation`、`grill-with-docs` 仍需唯一来源核验。
 - `agent-browser` 快照中的 `cli/src/native/cookies.rs` 是公开源码实现文件，不是本库凭据或 Cookie；仍需在安装运行前按其数据边界审查。
 - 每个原件系列仍需按项目实际目标补做许可证、依赖、权限、运行验证和 MCP 配置位置核验。
 - 各 Harness 的 Skill 目录、MCP 配置文件位置和支持版本需要按当前版本实测整理。

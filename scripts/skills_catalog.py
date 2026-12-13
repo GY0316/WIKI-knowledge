@@ -230,7 +230,7 @@ def build():
 
     return {
         "schema_version": 1,
-        "generated": "2026-12-11",
+        "generated": "2026-12-13",
         "snapshot": snapshot_paths[-1] if snapshot_paths else "",
         "snapshots": snapshot_paths,
         "sources": [sources[key] for key in sorted(sources)],

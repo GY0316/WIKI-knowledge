@@ -32,7 +32,7 @@
 | `name` | 唯一名，必须与目录名、`SKILL.md` 的 `name` 一致 |
 | `state` | `candidate` / `enabled` / `deprecated` |
 | `scope` | `user`（跨项目）或 `project`（单项目） |
-| `machines` | 可选，`["mac"]`、`["windows"]`、`["linux"]`；不写表示所有机器 |
+| `machines` | 可选，操作系统名（`mac`/`windows`/`linux`）或具体机器 ID；不写表示所有机器 |
 | `hosts` | 部署到哪些宿主，取值见 `hosts` 段 |
 | `canonical` | 真实文件所在目录，支持 `~`、`$REPO` |
 | `managed_by` | `manifest` / `project` / `local` / `orca` / `skills-cli` / `cc-switch` / `plugin:<name>` |
@@ -57,8 +57,28 @@
 
 ## 多机
 
+同一个仓库会被多台电脑共用，因此要区分**共享清单**和**本机状态**：
+
+- `skills/manifest.json`、`skills/catalog.json`、`raw/` 快照：共享，提交进 Git。
+- `skills/machine.local.json`：本机身份，已 gitignore；每台电脑不同。
+- `skills/hosts.local.json`：本机路径覆盖，已 gitignore；每台电脑不同。
+
+第一次在新电脑使用时，复制模板：
+
+```bash
+cp skills/machine.local.example.json skills/machine.local.json
+```
+
+把 `id` 改成稳定、唯一、无隐私的机器名，例如 `windows-office`、`windows-home`、`macbook-air`。`machines` 同时接受操作系统名和机器 ID：
+
+```json
+{ "name": "some-skill", "machines": ["windows-office"] }
+```
+
+这样两台都是 Windows 的电脑也不会互相误判。只写 `["windows"]` 表示所有 Windows 机器都适用。
+
 `hosts` 里的路径默认按 `~` 和 `$REPO` 解析，Mac/Windows 都可直接用。某台机器的路径不同时，
-在**本机**建 `skills/hosts.local.json`（已 gitignore），只覆盖需要改的键：
+在**本机**建 `skills/hosts.local.json`，只覆盖需要改的键：
 
 ```json
 {
@@ -68,7 +88,13 @@
 }
 ```
 
-只在某台机器安装的技能用 `machines` 标记；其他机器体检时会自动跳过，不计入预算。
+只在某台机器安装的技能用具体机器 ID 标记；其他机器体检时会自动跳过，不计入预算。`skills_doctor.py` 会在开头打印本机 ID 和平台，便于核对。
+
+### 记录归属
+
+- 共享内容：`wiki/` 页面、`raw/` 快照、`skills/manifest.json`、`skills/catalog.json`，提交进 Git。
+- 本机内容：`skills/machine.local.json`、`skills/hosts.local.json`、`.obsidian/workspace*.json`，不提交。
+- 日志里涉及“本机装了什么、路径是什么、哪台机器执行”的记录，写明机器 ID；纯内容/编目变更不要写机器 ID，避免把共享记录切成多份。
 
 ## 日常命令
 

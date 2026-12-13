@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "skills" / "manifest.json"
 CATALOG = ROOT / "skills" / "catalog.json"
 LOCAL_HOSTS = ROOT / "skills" / "hosts.local.json"
+LOCAL_MACHINE = ROOT / "skills" / "machine.local.json"
 REPARSE_POINT = 0x400
 PLATFORM = {"darwin": "mac", "win32": "windows"}.get(sys.platform, "linux")
 
@@ -141,7 +142,21 @@ def scan_vendor():
 
 def applies(entry):
     machines = entry.get("machines")
-    return not machines or PLATFORM in machines
+    return not machines or PLATFORM in machines or MACHINE_ID in machines
+
+
+def machine_id():
+    """返回本机稳定 ID；没有本地身份文件时退回操作系统名。"""
+    if not LOCAL_MACHINE.is_file():
+        return PLATFORM
+    try:
+        data = json.loads(LOCAL_MACHINE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return PLATFORM
+    return str(data.get("id") or PLATFORM).strip() or PLATFORM
+
+
+MACHINE_ID = machine_id()
 
 
 def load_hosts(data):
@@ -345,6 +360,7 @@ def main():
     report = {
         "manifest": str(MANIFEST),
         "platform": PLATFORM,
+        "machine": MACHINE_ID,
         "enabled": len(enabled),
         "enabled_here": len(applied),
         "enabled_other_machines": len(offmachine),
@@ -361,6 +377,7 @@ def main():
         return 1 if issues else 0
 
     print("清单：%s" % MANIFEST)
+    print("本机：%s (%s)" % (MACHINE_ID, PLATFORM))
     print(
         "启用 %d 个（本机 %d，其他机器 %d）；本机自管 %d / 预算 %d"
         % (len(enabled), len(applied), len(offmachine), len(managed), budget)

@@ -1,0 +1,5 @@
+{
+  "id": "windows-desktop",
+  "os": "windows",
+  "note": "复制为 machine.local.json。id 用稳定、唯一、无隐私的机器名，例如 windows-office、macbook-air。"
+}

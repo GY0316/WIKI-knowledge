@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "budget": {
     "max_enabled": 20,
     "warn_ratio": 0.8
@@ -314,6 +314,19 @@
       "origin_url": "https://github.com/cathrynlavery/diagram-design",
       "snapshot_id": "cathrynlavery/diagram-design/diagram-design",
       "note": "已由 Claude 插件提供（2.6.74）；快照为 2026-12-11 源码，版本 2.6"
+    },
+    {
+      "name": "design-taste-frontend",
+      "state": "candidate",
+      "scope": "user",
+      "hosts": [],
+      "canonical": "$REPO/raw/01-articles/skills-snapshots/2026-12-13/publishers/Leonxlnx/taste-skill/skills/taste-skill",
+      "managed_by": "manifest",
+      "deploy": false,
+      "source_kind": "upstream",
+      "origin_url": "https://github.com/Leonxlnx/taste-skill",
+      "snapshot_id": "Leonxlnx/taste-skill/design-taste-frontend",
+      "note": "落地页/官网审美与浏览器验收；tasteskill 2.5.1，需 Node 22+ 与 Chrome；未启用，仅存档"
     }
   ]
 }

@@ -358,3 +358,18 @@ type: log
 - 相对同日第一轮 128 个：取消 7 个（`JiaoZiVideoPlayer`、`PlasticityMCP`、`supabase`、`create-t3-app`、`multica`、`moli`、`GitNexus`），新增 1 个（`motiondivision/motion`）。
 - 已取消项从 [[GitHub 星标仓库总览]] 分类清单中移除，只在 [[GitHub 星标快照 2026-12]] 与本日志保留差异记录。
 - 重新生成总览：122 个仓库 / 16 组 / 9 种形态；当前已无归档星标。
+
+## [2026-12-13] ingest | 面试八股文系列（interview-guide）蒸馏
+
+- 读取 `csguide-dabai/interview-guide`（commit `9821f6af0cfd5948f2f116b829e62778f842c7b5`，最后提交 2021-12-02）的 13 篇 Markdown，按“校招后端面试准备”主题重组为 14 个 wiki 页面。
+- 新增来源页 [[面试八股文系列（interview-guide）]] 与总纲 [[校招后端面试准备路线]]；分科页覆盖 [[校招面试八股文]]、[[Java基础面试重点]]、[[Java并发面试重点]]、[[JVM面试重点]]、[[MySQL面试重点]]、[[Redis面试重点]]、[[操作系统面试重点]]、[[计算机网络面试重点]]、[[数据结构与算法面试重点]]。
+- 新增实体页 [[JavaGuide]]、[[LeetCode]]、[[OI-wiki]]，用于承接原文反复引用的学习资源。
+- 移除公众号、微信个人号、后台回复领取、点赞/三连、二维码与推广跳转；只保留书目、开源仓库和公开课程名。修正原文中的“TCP 三次握手和 UDP 四次挥手”等笔误。
+- 仓库未声明 LICENSE，因此本库只做摘要、重组和评论，不复制原文；原文以 Java 8/Redis 6/MySQL 5.7-8.0 为主，版本细节需按当前环境复核。
+
+## [2026-12-13] ingest | FDE 知识库总览
+
+- 读取 `VanGong1999/FDE`（commit `e7cee03052825766bdd7e41ecf0f63d67ae5dc36`，最后推送 2026-12-03）的 1356 篇 Markdown（约 12.15 万行），蒸馏为单页 [[FDE知识库总览]]。
+- 主线覆盖 FDE 角色边界、技术×客户×产品能力模型、Discover-Design-Deploy-Review、POC/Pilot/Production 门禁、AI 架构决策树、RAG/Agent、Eval/Guardrails、生产化与面试地图。
+- 明确标注项目规模、star/fork、许可证边界与时效风险：`12`/`13` 为公众号存档，`11` 为课程笔记，`14` 为机器翻译，不能一律按 MIT 原创内容使用。
+- 单页末尾给出 2 小时/1 天/1 周读法、三本手册用法（交付/方案/面试）与一页行动清单。

@@ -373,3 +373,11 @@ type: log
 - 主线覆盖 FDE 角色边界、技术×客户×产品能力模型、Discover-Design-Deploy-Review、POC/Pilot/Production 门禁、AI 架构决策树、RAG/Agent、Eval/Guardrails、生产化与面试地图。
 - 明确标注项目规模、star/fork、许可证边界与时效风险：`12`/`13` 为公众号存档，`11` 为课程笔记，`14` 为机器翻译，不能一律按 MIT 原创内容使用。
 - 单页末尾给出 2 小时/1 天/1 周读法、三本手册用法（交付/方案/面试）与一页行动清单。
+
+## [2026-12-20] sync | 星标更新：122 → 116
+
+- 重新抓取 GitHub 公开 API，当前星标 116 个、关注 4 个；新快照存 `raw/01-articles/github-stars-2026-12-20.json` 与 `github-following-2026-12-20.json`。
+- 相对 12-13 第二轮：取消 12 个、新增 6 个，净减 6 个；线上清理幅度比净数更大。
+- 取消：`csguide-dabai/interview-guide`、`CursorTouch/Windows-MCP`、`deepseek-ai/deepseek-harness`、`moyuxianren01/mesh-avatar-studio-zh`、`op7418/guizang-ppt-skill`、`shinshin86/mesh-avatar-studio`、`stablyai/orca`、`TailAdmin/tailadmin-free-tailwind-dashboard-template`、`wbr664393425-lgtm/scaffold-master`、`wrong-nebula/sculta`、`xiaomabenten/system_architect`、`xufuji456/FFmpegAndroid`。
+- 新增：`BaaRai/ARTEX`、`kingcharleslzy-ai/dsh-purge`、`Koimsurai/Arke`、`mermaid-js/mermaid`、`RuoJi6/ARTEX`、`SirilLM/siri-llm`。
+- 更新 [[GitHub 星标仓库总览]] 为 116 个仓库 / 16 组 / 9 种形态，并补回 Following 小节；同步刷新 [[GitHub 星标快照 2026-12]]、`wiki/index.md` 与生成脚本。

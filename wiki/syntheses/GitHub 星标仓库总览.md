@@ -1,21 +1,21 @@
 ---
 title: GitHub 星标仓库总览
 type: synthesis
-date: 2026-12-13
+date: 2026-12-20
 tags: [github-stars, 资源盘点, agent, agent-skills, 学习资源]
 sources:
-  - raw/01-articles/github-stars-2026-12-13-2.json
+  - raw/01-articles/github-stars-2026-12-20.json
 ---
 
 # GitHub 星标仓库总览（2026-12）
 
 ## 一句话结论
 
-共 122 个公开星标仓库。按形态看，**工具（35）与教程（27）合计 62 个，占了近一半**，纯框架只有 12 个——这份星标更像“工具箱 + 工具书”，而不是一套造轮子的技术栈。按主题看，与 AI agent / AI 编程直接相关的 G1–G4 合计 27 个（22%），是单一方向里最集中的一块；其次是中文后端与面试资料（G6+G9 合计 28 个）。
+共 116 个公开星标仓库。按形态看，**工具（34）与教程（24）合计 58 个，占了近一半**，纯框架只有 12 个——这份星标更像“工具箱 + 工具书”，而不是一套造轮子的技术栈。按主题看，与 AI agent / AI 编程直接相关的 G1–G4 合计 25 个（22%），是单一方向里最集中的一块；其次是中文后端与面试资料（G6+G9 合计 26 个）。
 
 ## 数据与方法
 
-- 数据源：GitHub 公开 API `GET /users/GY0316/starred`，抓取时间 2026-12-13，快照存于 `raw/01-articles/github-stars-2026-12-13-2.json`，字段与口径见 [[GitHub 星标快照 2026-12]]。
+- 数据源：GitHub 公开 API `GET /users/GY0316/starred`，抓取时间 2026-12-20，快照存于 `raw/01-articles/github-stars-2026-12-20.json`，字段与口径见 [[GitHub 星标快照 2026-12]]。
 - 口径：仅包含**公开**星标仓库；GitHub 私有星标、以及用户在网页端自建的 star 列表（Lists）不在 API 返回里，因此本表不含“用户自己的分组标签”。
 - 分类方式：先按**主题**分 16 组（组内按星数降序），再给每个仓库两个维度的标签——领域标签（如 `#agent`）与形态标签（框架/Skill/工具/库/模板/教程/清单/论文/资源站）。
 - “定位”一列是根据仓库名、描述与 topics 写的一句话判断，不是仓库的官方介绍；描述缺失的仓库已单独标注。
@@ -24,50 +24,48 @@ sources:
 
 | 形态 | 数量 | 代表仓库 |
 | --- | --- | --- |
-| 工具 | 35 | stablyai/orca、farion1231/cc-switch、Graphify-Labs/graphify |
-| 教程 | 27 | codecrafters-io/build-your-own-x、donnemartin/system-design-primer、nilbuild/developer-roadmap |
-| Skill | 16 | mattpocock/skills、anthropics/skills、Leonxlnx/taste-skill |
+| 工具 | 34 | Graphify-Labs/graphify、farion1231/cc-switch、github/spec-kit |
+| 教程 | 24 | codecrafters-io/build-your-own-x、donnemartin/system-design-primer、nilbuild/developer-roadmap |
+| Skill | 15 | mattpocock/skills、anthropics/skills、Leonxlnx/taste-skill |
 | 清单 | 14 | public-apis/public-apis、Shubhamsaboo/awesome-llm-apps、ripienaar/free-for-dev |
-| 框架 | 12 | morluto/rea、deepseek-ai/deepseek-harness、D4Vinci/Scrapling |
-| 库 | 12 | juliangarnier/anime、DavidHDev/react-bits、motiondivision/motion |
-| 模板 | 4 | fastapi/full-stack-fastapi-template、TailAdmin/tailadmin-free-tailwind-dashboard-template、wbr664393425-lgtm/scaffold-master |
+| 框架 | 12 | morluto/rea、D4Vinci/Scrapling、unslothai/unsloth |
+| 库 | 13 | mermaid-js/mermaid、juliangarnier/anime、DavidHDev/react-bits |
+| 模板 | 2 | fastapi/full-stack-fastapi-template、JiayuXu0/FastAPI-Template |
 | 论文 | 1 | Robbyant/lingbot-map |
 | 资源站 | 1 | GitHubDaily/GitHubDaily |
 
 ## 分类清单
 
-### G1 智能体框架与运行时（4）
+### G1 智能体框架与运行时（3）
 
 > 从“能对话”走向“能自己干活”：多 agent 编排、个人助理、agent 原生 CLI 都在这一组。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | TypeScript | 294,271 | 框架 | DeepSeek Harness 的插件化 agent 入口 | `#agent` `#plugin` `#dsh` |
-| [stablyai/orca](https://github.com/stablyai/orca) | TypeScript | 178,679 | 工具 | 用自有订阅批量跑 Claude Code/Codex，桌面+移动+远程运行时 | `#agent` `#orchestration` |
-| [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Python | 73,072 | 工具 | 让所有软件变成 agent 可直接调用的 CLI | `#agent` `#cli` |
-| [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | TypeScript | 25,455 | 框架 | 更自主的多 agent 系统原型，看它怎么定义 agent 的自治边界 | `#agent` `#multi-agent` |
+| [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Python | 74,831 | 工具 | 让所有软件变成 agent 可直接调用的 CLI | `#agent` `#cli` |
+| [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | TypeScript | 25,624 | 框架 | 更自主的多 agent 系统原型，看它怎么定义 agent 的自治边界 | `#agent` `#multi-agent` |
+| [kingcharleslzy-ai/dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge) | JavaScript | 20,412 | 工具 | DeepSeek Harness 社区维护版：宿主兼容、状态诊断、提示词管理与本机回滚 | `#dsh` `#plugin` `#prompt-management` |
 
-### G2 Agent Skills 与提示工程（15）
+### G2 Agent Skills 与提示工程（14）
 
 > 本组几乎全是 skill 资产而非程序，共同点是“把某个领域的经验写成 agent 能执行的规范”。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Shell | 346,001 | Skill | 一线工程师 .agents 目录里的实战 skills | `#agent-skills` `#engineering` |
-| [anthropics/skills](https://github.com/anthropics/skills) | Python | 207,595 | Skill | Anthropic 官方 Agent Skills 公共仓库，学习 skill 写法的基准 | `#agent-skills` `#official` |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | JavaScript | 128,846 | Skill | 给编程 agent 审美：艺术指导 + 参考图 + 浏览器自检，专治“AI 味页面” | `#agent-skills` `#design` |
-| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | JavaScript | 124,455 | Skill | 面向 AI 编程 agent 的生产级工程 skills | `#agent-skills` `#engineering` |
-| [tt-a1i/archify](https://github.com/tt-a1i/archify) | JavaScript | 109,271 | Skill | 把想法、计划或代码库直接转成可交互架构图 | `#agent-skills` `#diagram` |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | TypeScript | 101,110 | Skill | 用 HTML/MCP 编辑和生成视频的开源 AI 视频编辑器 | `#video` `#agent-skills` `#animation` |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | HTML | 81,817 | Skill | 45 种图表类型的编辑级图表设计 skill（HTML+SVG，不用 Mermaid） | `#agent-skills` `#diagram` |
-| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | Python | 37,997 | Skill | Claude Code 安全审计 skill 包：85 个 skill、16 个命令 | `#agent-skills` `#security` |
-| [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | HTML | 31,272 | Skill | 生成 HTML 幻灯片的 skill，杂志风/瑞士排版 + WebGL 放映 | `#agent-skills` `#ppt` |
-| [heydamir/unslop](https://github.com/heydamir/unslop) | JavaScript | 29,663 | Skill | 把 vibe-coded 页面改成设计完成度更高的 UI | `#ui` `#agent-skills` `#frontend` |
-| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | — | 19,892 | Skill | GSAP 官方 skills，教 agent 正确使用动画库与插件 | `#agent-skills` `#animation` |
-| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Python | 16,328 | Skill | 给 coding agent 的本地视频编辑 skill：41 个 FFmpeg 工具 + MCP | `#agent-skills` `#video` `#ffmpeg` `#mcp` |
-| [kangarooking/cangjie-skill](https://github.com/kangarooking/cangjie-skill) | Python | 13,737 | Skill | 把书、长视频、播客蒸馏成可执行 Agent Skills | `#agent-skills` `#knowledge-distillation` |
-| [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) | JavaScript | 8,052 | Skill | 按 Apple HIG 审 UI 的跨平台设计评审 skill | `#agent-skills` `#design` `#ui` |
-| [tmstack/awesome-persona-skills](https://github.com/tmstack/awesome-persona-skills) | — | 4,798 | Skill | 同事/老板/前任等人格化 skill 合集，观察 prompt 人格化的玩法 | `#agent-skills` `#persona` |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Shell | 353,262 | Skill | 一线工程师 .agents 目录里的实战 skills | `#agent-skills` `#engineering` |
+| [anthropics/skills](https://github.com/anthropics/skills) | Python | 209,984 | Skill | Anthropic 官方 Agent Skills 公共仓库，学习 skill 写法的基准 | `#agent-skills` `#official` |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | JavaScript | 131,431 | Skill | 给编程 agent 审美：艺术指导 + 参考图 + 浏览器自检，专治“AI 味页面” | `#agent-skills` `#design` |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | JavaScript | 125,832 | Skill | 面向 AI 编程 agent 的生产级工程 skills | `#agent-skills` `#engineering` |
+| [tt-a1i/archify](https://github.com/tt-a1i/archify) | JavaScript | 112,490 | Skill | 把想法、计划或代码库直接转成可交互架构图 | `#agent-skills` `#diagram` |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | TypeScript | 110,696 | Skill | 用 HTML/MCP 编辑和生成视频的开源 AI 视频编辑器 | `#video` `#agent-skills` `#animation` |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | HTML | 83,073 | Skill | 45 种图表类型的编辑级图表设计 skill（HTML+SVG，不用 Mermaid） | `#agent-skills` `#diagram` |
+| [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | Python | 39,758 | Skill | Claude Code 安全审计 skill 包：85 个 skill、16 个命令 | `#agent-skills` `#security` |
+| [heydamir/unslop](https://github.com/heydamir/unslop) | JavaScript | 32,041 | Skill | 把 vibe-coded 页面改成设计完成度更高的 UI | `#ui` `#agent-skills` `#frontend` |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | — | 20,188 | Skill | GSAP 官方 skills，教 agent 正确使用动画库与插件 | `#agent-skills` `#animation` |
+| [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Python | 17,965 | Skill | 给 coding agent 的本地视频编辑 skill：41 个 FFmpeg 工具 + MCP | `#agent-skills` `#video` `#ffmpeg` `#mcp` |
+| [kangarooking/cangjie-skill](https://github.com/kangarooking/cangjie-skill) | Python | 13,858 | Skill | 把书、长视频、播客蒸馏成可执行 Agent Skills | `#agent-skills` `#knowledge-distillation` |
+| [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) | JavaScript | 8,979 | Skill | 按 Apple HIG 审 UI 的跨平台设计评审 skill | `#agent-skills` `#design` `#ui` |
+| [tmstack/awesome-persona-skills](https://github.com/tmstack/awesome-persona-skills) | — | 4,846 | Skill | 同事/老板/前任等人格化 skill 合集，观察 prompt 人格化的玩法 | `#agent-skills` `#persona` |
 
 ### G3 AI 编程工具链与模型网关（4）
 
@@ -75,10 +73,10 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | Rust | 160,857 | 工具 | Claude Code / Codex / OpenCode 等多引擎配置与供应商一键切换 | `#ai-coding` `#provider-management` |
-| [warpdotdev/warp](https://github.com/warpdotdev/warp) | Rust | 66,317 | 工具 | 从终端长出来的 agentic 开发环境 | `#terminal` `#ai-coding` |
-| [yetone/magpie](https://github.com/yetone/magpie) | Go | 48,279 | 工具 | 聚合多个 coding 订阅计划并按额度自动切换 | `#gateway` `#ai-coding` `#subscription` |
-| [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | Rust | 16,422 | 工具 | 逐块把应用迁移并重写到 Rust 的 agent 流程 | `#rust` `#migration` `#agent-skills` |
+| [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | Rust | 162,646 | 工具 | Claude Code / Codex / OpenCode 等多引擎配置与供应商一键切换 | `#ai-coding` `#provider-management` |
+| [warpdotdev/warp](https://github.com/warpdotdev/warp) | Rust | 66,365 | 工具 | 从终端长出来的 agentic 开发环境 | `#terminal` `#ai-coding` |
+| [yetone/magpie](https://github.com/yetone/magpie) | Go | 50,565 | 工具 | 聚合多个 coding 订阅计划并按额度自动切换 | `#gateway` `#ai-coding` `#subscription` |
+| [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) | Rust | 17,651 | 工具 | 逐块把应用迁移并重写到 Rust 的 agent 流程 | `#rust` `#migration` `#agent-skills` |
 
 ### G4 代码智能与知识库（4）
 
@@ -86,47 +84,44 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Python | 160,407 | 工具 | 代码库+文档+SQL+PDF 建成可查询知识图谱，本地 AST 解析、无向量库 | `#knowledge-graph` `#code-intelligence` |
-| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | TypeScript | 80,137 | 工具 | 随代码变更自动同步的预索引代码图谱，省 token、全程本地 | `#knowledge-graph` `#code-intelligence` |
-| [TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) | TypeScript | 31,485 | 工具 | 把对话、文档和代码转成可治理的 Chat/Skill/Wiki/Code-Graph 记忆资产 | `#memory` `#knowledge-graph` `#agent` |
-| [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) | TypeScript | 22,232 | 工具 | LLM 增量维护持久 wiki 的桌面应用——本知识库的同类实现 | `#llm-wiki` `#knowledge-management` |
+| [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Python | 162,926 | 工具 | 代码库+文档+SQL+PDF 建成可查询知识图谱，本地 AST 解析、无向量库 | `#knowledge-graph` `#code-intelligence` |
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | TypeScript | 80,502 | 工具 | 随代码变更自动同步的预索引代码图谱，省 token、全程本地 | `#knowledge-graph` `#code-intelligence` |
+| [TencentCloud/TencentDB-Agent-Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) | TypeScript | 31,552 | 工具 | 把对话、文档和代码转成可治理的 Chat/Skill/Wiki/Code-Graph 记忆资产 | `#memory` `#knowledge-graph` `#agent` |
+| [nashsu/llm_wiki](https://github.com/nashsu/llm_wiki) | TypeScript | 22,354 | 工具 | LLM 增量维护持久 wiki 的桌面应用——本知识库的同类实现 | `#llm-wiki` `#knowledge-management` |
 
-### G5 MCP、检索与数据采集（6）
+### G5 MCP、检索与数据采集（5）
 
 > 给 agent 接外部世界的手：MCP 框架、搜索/抓取、以及 MCP 服务清单。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [morluto/rea](https://github.com/morluto/rea) | TypeScript | 497,895 | 框架 | 用 agent 从应用行为到二进制进行逆向分析 | `#reverse-engineering` `#agent` `#mcp` |
-| [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Python | 109,244 | 框架 | 从单请求到全站爬取的抓取框架，自带 MCP 与反爬处理 | `#scraping` `#tool` |
-| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | — | 99,123 | 清单 | MCP server 大全，选型第一站 | `#mcp` `#awesome-list` |
-| [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp) | Python | 28,970 | 框架 | Pythonic 的 MCP server/client 框架 | `#mcp` `#python` |
-| [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) | Python | 12,858 | 工具 | 用于 Windows computer use 的 MCP server | `#mcp` `#windows` `#automation` |
-| [KnockOutEZ/wigolo](https://github.com/KnockOutEZ/wigolo) | TypeScript | 5,612 | 工具 | 本地优先的 web 搜索/抓取/研究 MCP，无需 API Key | `#mcp` `#search` |
+| [morluto/rea](https://github.com/morluto/rea) | TypeScript | 505,018 | 框架 | 用 agent 从应用行为到二进制进行逆向分析 | `#reverse-engineering` `#agent` `#mcp` |
+| [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | Python | 109,983 | 框架 | 从单请求到全站爬取的抓取框架，自带 MCP 与反爬处理 | `#scraping` `#tool` |
+| [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | — | 99,384 | 清单 | MCP server 大全，选型第一站 | `#mcp` `#awesome-list` |
+| [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp) | Python | 29,066 | 框架 | Pythonic 的 MCP server/client 框架 | `#mcp` `#python` |
+| [KnockOutEZ/wigolo](https://github.com/KnockOutEZ/wigolo) | TypeScript | 5,730 | 工具 | 本地优先的 web 搜索/抓取/研究 MCP，无需 API Key | `#mcp` `#search` |
 
-### G6 学习路线、课程与面试（17）
+### G6 学习路线、课程与面试（15）
 
 > 数量最多的一组，说明星标里有相当比例是“打算学”而不是“正在用”。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | Markdown | 568,995 | 教程 | 通过复刻技术来学编程的教程总集 | `#learning` `#awesome-list` |
-| [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | Python | 380,252 | 教程 | 大规模系统设计学习与面试指南 | `#learning` `#system-design` |
-| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | TypeScript | 373,767 | 教程 | roadmap.sh 交互式开发者路线图 | `#learning` `#roadmap` |
-| [CyC2018/CS-Notes](https://github.com/CyC2018/CS-Notes) | JavaScript | 186,693 | 教程 | 技术面试基础知识：操作系统、网络、系统设计、Leetcode | `#interview` `#cs-fundamentals` |
-| [github/spec-kit](https://github.com/github/spec-kit) | Python | 155,393 | 工具 | 帮助团队启动 SDD 或其他工程流程的工具包 | `#spec-driven` `#engineering` |
-| [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents) | Python | 89,839 | 教程 | 《从零开始构建智能体》原理与实践教程 | `#learning` `#agent` |
-| [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch) | Python | 83,140 | 教程 | 从零学 AI 工程：LLM、agent、CV、RL 一条线 | `#learning` `#ai-engineering` |
-| [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | TypeScript | 76,986 | 框架 | 面向 AI 编程助手的 spec-driven development 工具 | `#spec-driven` `#ai-engineering` |
-| [Lordog/dive-into-llms](https://github.com/Lordog/dive-into-llms) | Jupyter Notebook | 62,303 | 教程 | 《动手学大模型》系列编程实践 | `#learning` `#llm` |
-| [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) | Python | 61,431 | 教程 | 《深入理解 AI Agent》全书正文 + PDF + 分章代码 | `#learning` `#agent` `#book` |
-| [ashishps1/awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources) | Java | 43,903 | 清单 | 系统设计学习与面试资源清单 | `#system-design` `#interview` |
-| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | — | 30,460 | 教程 | 给 coding agent 提供现代 Web 最佳实践 | `#web` `#agent-skills` `#frontend` |
-| [2025Emma/vibe-coding-cn](https://github.com/2025Emma/vibe-coding-cn) | Python | 23,271 | 教程 | Vibe Coding 中文资料（仓库无描述，按名称与主题归类，待核实） | `#vibe-coding` `#learning` |
-| [SSHeRun/CS-Xmind-Note](https://github.com/SSHeRun/CS-Xmind-Note) | — | 10,883 | 教程 | 408 四门专业课思维导图与笔记 | `#learning` `#cs-fundamentals` |
-| [xiaomabenten/system_architect](https://github.com/xiaomabenten/system_architect) | — | 4,747 | 教程 | 软考高级「系统架构设计师」备考资源 + 刷题软件 | `#exam` `#architecture` |
-| [csguide-dabai/interview-guide](https://github.com/csguide-dabai/interview-guide) | — | 1,513 | 教程 | 后端校招八股文重点总结 | `#interview` `#backend` |
-| [VanGong1999/FDE](https://github.com/VanGong1999/FDE) | TypeScript | 530 | 教程 | 中文 FDE 知识库，覆盖 AI 应用落地、RAG、Agent 与系统设计 | `#fde` `#ai-engineering` `#knowledge-base` |
+| [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | Markdown | 570,080 | 教程 | 通过复刻技术来学编程的教程总集 | `#learning` `#awesome-list` |
+| [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer) | Python | 380,843 | 教程 | 大规模系统设计学习与面试指南 | `#learning` `#system-design` |
+| [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | TypeScript | 374,163 | 教程 | roadmap.sh 交互式开发者路线图 | `#learning` `#roadmap` |
+| [CyC2018/CS-Notes](https://github.com/CyC2018/CS-Notes) | JavaScript | 186,717 | 教程 | 技术面试基础知识：操作系统、网络、系统设计、Leetcode | `#interview` `#cs-fundamentals` |
+| [github/spec-kit](https://github.com/github/spec-kit) | Python | 156,312 | 工具 | 帮助团队启动 SDD 或其他工程流程的工具包 | `#spec-driven` `#engineering` |
+| [datawhalechina/hello-agents](https://github.com/datawhalechina/hello-agents) | Python | 90,239 | 教程 | 《从零开始构建智能体》原理与实践教程 | `#learning` `#agent` |
+| [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch) | Python | 83,700 | 教程 | 从零学 AI 工程：LLM、agent、CV、RL 一条线 | `#learning` `#ai-engineering` |
+| [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | TypeScript | 77,447 | 框架 | 面向 AI 编程助手的 spec-driven development 工具 | `#spec-driven` `#ai-engineering` |
+| [Lordog/dive-into-llms](https://github.com/Lordog/dive-into-llms) | Jupyter Notebook | 62,464 | 教程 | 《动手学大模型》系列编程实践 | `#learning` `#llm` |
+| [bojieli/ai-agent-book](https://github.com/bojieli/ai-agent-book) | Python | 61,796 | 教程 | 《深入理解 AI Agent》全书正文 + PDF + 分章代码 | `#learning` `#agent` `#book` |
+| [ashishps1/awesome-system-design-resources](https://github.com/ashishps1/awesome-system-design-resources) | Java | 43,995 | 清单 | 系统设计学习与面试资源清单 | `#system-design` `#interview` |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | — | 31,226 | 教程 | 给 coding agent 提供现代 Web 最佳实践 | `#web` `#agent-skills` `#frontend` |
+| [2025Emma/vibe-coding-cn](https://github.com/2025Emma/vibe-coding-cn) | Python | 23,269 | 教程 | Vibe Coding 中文资料（仓库无描述，按名称与主题归类，待核实） | `#vibe-coding` `#learning` |
+| [SSHeRun/CS-Xmind-Note](https://github.com/SSHeRun/CS-Xmind-Note) | — | 10,891 | 教程 | 408 四门专业课思维导图与笔记 | `#learning` `#cs-fundamentals` |
+| [VanGong1999/FDE](https://github.com/VanGong1999/FDE) | TypeScript | 546 | 教程 | 中文 FDE 知识库，覆盖 AI 应用落地、RAG、Agent 与系统设计 | `#fde` `#ai-engineering` `#knowledge-base` |
 
 ### G7 前端、UI 与动效可视化（8）
 
@@ -134,24 +129,23 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [juliangarnier/anime](https://github.com/juliangarnier/anime) | JavaScript | 75,692 | 库 | 轻量 JavaScript 动画引擎 | `#animation` `#frontend` |
-| [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) | JavaScript | 54,157 | 库 | 最大的动效/交互 React 组件库 | `#react` `#ui` `#animation` |
-| [justjavac/wechat-miniapp-radar](https://github.com/justjavac/wechat-miniapp-radar) | TypeScript | 51,128 | 工具 | 小程序选型、趋势追踪与迁移诊断 | `#miniapp` `#tool` |
-| [motiondivision/motion](https://github.com/motiondivision/motion) | TypeScript | 36,348 | 库 | Framer Motion 的后继，React/JS 声明式动画库 | `#animation` `#react` `#frontend` |
-| [greensock/GSAP](https://github.com/greensock/GSAP) | JavaScript | 32,196 | 库 | 现代 Web 动画库的标杆 | `#animation` `#frontend` |
-| [lnkiai/m3e-canvas](https://github.com/lnkiai/m3e-canvas) | TypeScript | 11,190 | 工具 | 在浏览器草绘 Material 3 Expressive 页面并生成 vibe-coding 提示 | `#design` `#prompt` `#frontend` |
-| [0kzh/glisse](https://github.com/0kzh/glisse) | TypeScript | 2,510 | 库 | 把 iOS 26 Liquid Glass 效果搬到 Web | `#ui` `#web` `#glass` |
-| [TailAdmin/tailadmin-free-tailwind-dashboard-template](https://github.com/TailAdmin/tailadmin-free-tailwind-dashboard-template) | HTML | 2,411 | 模板 | Tailwind 后台仪表盘模板，组件齐全 | `#tailwind` `#template` |
+| [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | TypeScript | 91,597 | 库 | 用文本生成流程图、时序图等图表，文档与架构图的基础工具 | `#diagram` `#mermaid` `#visualization` |
+| [juliangarnier/anime](https://github.com/juliangarnier/anime) | JavaScript | 76,186 | 库 | 轻量 JavaScript 动画引擎 | `#animation` `#frontend` |
+| [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) | JavaScript | 54,604 | 库 | 最大的动效/交互 React 组件库 | `#react` `#ui` `#animation` |
+| [justjavac/wechat-miniapp-radar](https://github.com/justjavac/wechat-miniapp-radar) | TypeScript | 51,125 | 工具 | 小程序选型、趋势追踪与迁移诊断 | `#miniapp` `#tool` |
+| [motiondivision/motion](https://github.com/motiondivision/motion) | TypeScript | 37,011 | 库 | Framer Motion 的后继，React/JS 声明式动画库 | `#animation` `#react` `#frontend` |
+| [greensock/GSAP](https://github.com/greensock/GSAP) | JavaScript | 32,576 | 库 | 现代 Web 动画库的标杆 | `#animation` `#frontend` |
+| [lnkiai/m3e-canvas](https://github.com/lnkiai/m3e-canvas) | TypeScript | 11,241 | 工具 | 在浏览器草绘 Material 3 Expressive 页面并生成 vibe-coding 提示 | `#design` `#prompt` `#frontend` |
+| [0kzh/glisse](https://github.com/0kzh/glisse) | TypeScript | 2,577 | 库 | 把 iOS 26 Liquid Glass 效果搬到 Web | `#ui` `#web` `#glass` |
 
-### G8 全栈脚手架与后端模板（4）
+### G8 全栈脚手架与后端模板（3）
 
 > 开箱即用的工程骨架，价值在于目录分层与鉴权/测试的默认配置。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) | TypeScript | 46,467 | 模板 | FastAPI + React + SQLModel + Docker 官方全栈模板 | `#fastapi` `#fullstack` |
-| [chartdb/chartdb](https://github.com/chartdb/chartdb) | TypeScript | 23,233 | 工具 | 通过查询生成数据库 ER 图和迁移设计 | `#database` `#visualization` `#schema` |
-| [wbr664393425-lgtm/scaffold-master](https://github.com/wbr664393425-lgtm/scaffold-master) | Vue | 575 | 模板 | Spring Boot + Vue 后台管理脚手架，含认证、RBAC 与代码生成 | `#spring` `#vue` `#admin` |
+| [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) | TypeScript | 46,511 | 模板 | FastAPI + React + SQLModel + Docker 官方全栈模板 | `#fastapi` `#fullstack` |
+| [chartdb/chartdb](https://github.com/chartdb/chartdb) | TypeScript | 23,251 | 工具 | 通过查询生成数据库 ER 图和迁移设计 | `#database` `#visualization` `#schema` |
 | [JiayuXu0/FastAPI-Template](https://github.com/JiayuXu0/FastAPI-Template) | Python | 539 | 模板 | 分层清晰的企业级 FastAPI 后端模板 | `#fastapi` `#backend` |
 
 ### G9 Java / Spring 生态与实践（11）
@@ -160,48 +154,46 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) | JavaScript | 159,869 | 教程 | Java 后端面试与知识体系大全 | `#java` `#interview` |
-| [doocs/advanced-java](https://github.com/doocs/advanced-java) | Java | 79,200 | 教程 | Java 工程师进阶：高并发、分布式、微服务、海量数据 | `#java` `#architecture` |
-| [xkcoding/spring-boot-demo](https://github.com/xkcoding/spring-boot-demo) | Java | 34,010 | 教程 | Spring Boot 实战 demo 大全 | `#spring` `#demo` |
-| [wuyouzhuguli/SpringAll](https://github.com/wuyouzhuguli/SpringAll) | Java | 28,892 | 教程 | Spring Boot / Cloud / Security 循序渐进示例集 | `#spring` `#learning` |
-| [yudaocode/SpringBoot-Labs](https://github.com/yudaocode/SpringBoot-Labs) | Java | 20,106 | 教程 | 六大专栏：Spring Boot/Cloud/Alibaba/Dubbo/MQ/分布式事务 | `#spring` `#distributed` |
-| [itwanger/toBeBetterJavaer](https://github.com/itwanger/toBeBetterJavaer) | Java | 17,885 | 教程 | 通俗风格的 Java 学习指南：并发、JVM、企业开发 | `#java` `#learning` |
-| [justauth/JustAuth](https://github.com/justauth/JustAuth) | Java | 17,550 | 库 | 小而全的第三方登录组件，覆盖几十家平台 | `#java` `#auth` |
-| [baomidou/dynamic-datasource](https://github.com/baomidou/dynamic-datasource) | Java | 5,190 | 库 | Spring Boot 多数据源、读写分离、分布式事务 | `#spring` `#database` |
-| [lets-mica/mica](https://github.com/lets-mica/mica) | Java | 2,228 | 库 | Spring Cloud 微服务核心工具集 | `#spring` `#toolkit` |
-| [RudeCrab/rude-java](https://github.com/RudeCrab/rude-java) | Java | 1,412 | 教程 | SSM/Spring Security/MinIO/Vue 多框架项目实践 | `#java` `#demo` |
-| [hello-go-maker/Java-project](https://github.com/hello-go-maker/Java-project) | — | 600 | 清单 | Java 实战项目推荐合集（电商/支付/后台/论坛） | `#java` `#awesome-list` |
+| [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) | JavaScript | 159,919 | 教程 | Java 后端面试与知识体系大全 | `#java` `#interview` |
+| [doocs/advanced-java](https://github.com/doocs/advanced-java) | Java | 79,196 | 教程 | Java 工程师进阶：高并发、分布式、微服务、海量数据 | `#java` `#architecture` |
+| [xkcoding/spring-boot-demo](https://github.com/xkcoding/spring-boot-demo) | Java | 34,000 | 教程 | Spring Boot 实战 demo 大全 | `#spring` `#demo` |
+| [wuyouzhuguli/SpringAll](https://github.com/wuyouzhuguli/SpringAll) | Java | 28,881 | 教程 | Spring Boot / Cloud / Security 循序渐进示例集 | `#spring` `#learning` |
+| [yudaocode/SpringBoot-Labs](https://github.com/yudaocode/SpringBoot-Labs) | Java | 20,101 | 教程 | 六大专栏：Spring Boot/Cloud/Alibaba/Dubbo/MQ/分布式事务 | `#spring` `#distributed` |
+| [itwanger/toBeBetterJavaer](https://github.com/itwanger/toBeBetterJavaer) | Java | 17,886 | 教程 | 通俗风格的 Java 学习指南：并发、JVM、企业开发 | `#java` `#learning` |
+| [justauth/JustAuth](https://github.com/justauth/JustAuth) | Java | 17,553 | 库 | 小而全的第三方登录组件，覆盖几十家平台 | `#java` `#auth` |
+| [baomidou/dynamic-datasource](https://github.com/baomidou/dynamic-datasource) | Java | 5,188 | 库 | Spring Boot 多数据源、读写分离、分布式事务 | `#spring` `#database` |
+| [lets-mica/mica](https://github.com/lets-mica/mica) | Java | 2,227 | 库 | Spring Cloud 微服务核心工具集 | `#spring` `#toolkit` |
+| [RudeCrab/rude-java](https://github.com/RudeCrab/rude-java) | Java | 1,411 | 教程 | SSM/Spring Security/MinIO/Vue 多框架项目实践 | `#java` `#demo` |
+| [hello-go-maker/Java-project](https://github.com/hello-go-maker/Java-project) | — | 599 | 清单 | Java 实战项目推荐合集（电商/支付/后台/论坛） | `#java` `#awesome-list` |
 
-### G10 视觉、3D、语音与图像（15）
+### G10 视觉、3D、语音与图像（11）
 
 > 多模态方向的少量但高价值项目，含 3D 重建与零样本 TTS。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | Python | 126,665 | 工具 | 本地优先的 ElevenLabs 替代，覆盖克隆、配音、转写与有声书 | `#tts` `#voice` `#local-first` |
-| [storytold/artcraft](https://github.com/storytold/artcraft) | Rust | 43,601 | 工具 | 面向艺术家、设计师和影视创作者的 AI 创作引擎 | `#3d` `#video` `#image` |
+| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | Python | 130,621 | 工具 | 本地优先的 ElevenLabs 替代，覆盖克隆、配音、转写与有声书 | `#tts` `#voice` `#local-first` |
+| [storytold/artcraft](https://github.com/storytold/artcraft) | Rust | 44,006 | 工具 | 面向艺术家、设计师和影视创作者的 AI 创作引擎 | `#3d` `#video` `#image` |
+| [index-tts/index-tts](https://github.com/index-tts/index-tts) | Python | 25,610 | 库 | 工业级零样本可控 TTS，支持跨语种与音色克隆 | `#tts` `#audio` |
 | [lucidrains/vit-pytorch](https://github.com/lucidrains/vit-pytorch) | Python | 25,599 | 库 | Vision Transformer 的极简 PyTorch 实现 | `#cv` `#transformer` |
-| [index-tts/index-tts](https://github.com/index-tts/index-tts) | Python | 25,552 | 库 | 工业级零样本可控 TTS，支持跨语种与音色克隆 | `#tts` `#audio` |
-| [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | Python | 23,161 | Skill | 把参考图重建成可动画的 Three.js 程序（token 高效的图生 3D） | `#3d` `#threejs` `#agent-skills` |
-| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | Rust | 21,827 | 框架 | 1.2 MB 纯 Rust 3D 建模引擎，B-rep + CLI + MCP，无头 Blender 的轻量替代 | `#3d` `#mcp` `#agent` |
-| [Robbyant/lingbot-map](https://github.com/Robbyant/lingbot-map) | Python | 19,619 | 论文 | 流式 3D 重建的几何上下文 Transformer（ECCV 2026 候选） | `#3d` `#academic` |
-| [ffmpegwasm/ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | C | 18,031 | 库 | 浏览器内跑 FFmpeg，前端音视频处理无需上传 | `#ffmpeg` `#wasm` `#browser` |
-| [FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds) | Shell | 12,154 | 工具 | FFmpeg 官方 Windows/Linux 构建产物索引 | `#ffmpeg` `#build` |
-| [kkroening/ffmpeg-python](https://github.com/kkroening/ffmpeg-python) | Python | 11,030 | 库 | FFmpeg 的 Python 绑定，适合脚本化转码与复杂滤镜 | `#ffmpeg` `#python` `#video` |
-| [xufuji456/FFmpegAndroid](https://github.com/xufuji456/FFmpegAndroid) | C | 5,917 | 教程 | Android 端 FFmpeg 实战：裁剪、水印、转码、推流 | `#ffmpeg` `#android` `#video` |
-| [aoguai/LiYing](https://github.com/aoguai/LiYing) | Python | 4,247 | 工具 | 照相馆证件照后期全流程自动化（换底/裁剪/排版/压缩） | `#image` `#automation` |
-| [shinshin86/mesh-avatar-studio](https://github.com/shinshin86/mesh-avatar-studio) | TypeScript | 2,695 | 工具 | 用 coding agent 把一张插画变成可动画的 2D mesh avatar | `#avatar` `#3d` `#webgl` |
-| [OpenMOSS/MOSS-VL](https://github.com/OpenMOSS/MOSS-VL) | C++ | 852 | 框架 | 开源 11B 长视频与实时视频理解模型系列 | `#video` `#vlm` `#multimodal` |
-| [moyuxianren01/mesh-avatar-studio-zh](https://github.com/moyuxianren01/mesh-avatar-studio-zh) | TypeScript | 7 | 工具 | Mesh Avatar Studio 的简体中文维护版 | `#avatar` `#3d` `#localization` |
+| [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | Python | 23,431 | Skill | 把参考图重建成可动画的 Three.js 程序（token 高效的图生 3D） | `#3d` `#threejs` `#agent-skills` |
+| [Robbyant/lingbot-map](https://github.com/Robbyant/lingbot-map) | Python | 19,660 | 论文 | 流式 3D 重建的几何上下文 Transformer（ECCV 2026 候选） | `#3d` `#academic` |
+| [ffmpegwasm/ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | C | 18,044 | 库 | 浏览器内跑 FFmpeg，前端音视频处理无需上传 | `#ffmpeg` `#wasm` `#browser` |
+| [FFmpeg-Builds/FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds) | Shell | 12,189 | 工具 | FFmpeg 官方 Windows/Linux 构建产物索引 | `#ffmpeg` `#build` |
+| [kkroening/ffmpeg-python](https://github.com/kkroening/ffmpeg-python) | Python | 11,029 | 库 | FFmpeg 的 Python 绑定，适合脚本化转码与复杂滤镜 | `#ffmpeg` `#python` `#video` |
+| [aoguai/LiYing](https://github.com/aoguai/LiYing) | Python | 4,251 | 工具 | 照相馆证件照后期全流程自动化（换底/裁剪/排版/压缩） | `#image` `#automation` |
+| [OpenMOSS/MOSS-VL](https://github.com/OpenMOSS/MOSS-VL) | C++ | 858 | 框架 | 开源 11B 长视频与实时视频理解模型系列 | `#video` `#vlm` `#multimodal` |
 
-### G11 学术论文、算法与安全（3）
+### G11 学术论文、算法与安全（5）
 
 > 论文复现与领域清单，适合当研究入口而非直接落地。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | Python | 122,660 | 工具 | 按用户名跨社交网络检索账号 | `#osint` `#security` `#tool` |
-| [ctf-wiki/ctf-wiki](https://github.com/ctf-wiki/ctf-wiki) | Python | 9,837 | 教程 | CTF 知识 wiki：crypto/pwn/re/web/misc | `#security` `#wiki` |
+| [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | Python | 123,565 | 工具 | 按用户名跨社交网络检索账号 | `#osint` `#security` `#tool` |
+| [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | Go | 47,043 | 框架 | 自主渗透测试 AI 系统：自托管、模型无关、输出可核验证据 | `#security` `#agent` `#pentest` `#self-hosted` |
+| [ctf-wiki/ctf-wiki](https://github.com/ctf-wiki/ctf-wiki) | Python | 9,846 | 教程 | CTF 知识 wiki：crypto/pwn/re/web/misc | `#security` `#wiki` |
+| [RuoJi6/ARTEX](https://github.com/RuoJi6/ARTEX) | Go | 4,126 | 框架 | ARTEX 原开发者继续维护的开源版，可与社区延续版对照 | `#security` `#agent` `#pentest` `#i18n` |
 | [the-web3/cryptography](https://github.com/the-web3/cryptography) | — | 690 | 教程 | 人人能懂的密码学教程 | `#cryptography` `#learning` |
 
 ### G12 金融投研、量化与加密资产（6）
@@ -210,12 +202,12 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Python | 40,014 | 框架 | 个人交易 agent，带回测与多 agent 协作 | `#finance` `#agent` |
-| [xbtlin/ai-berkshire](https://github.com/xbtlin/ai-berkshire) | HTML | 17,443 | 框架 | 巴菲特/芒格/段永平/李录四大师方法论 + 多 agent 价值投资研究 | `#finance` `#agent` |
-| [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading) | Python | 16,452 | 清单 | 系统化交易库、策略、书与教程清单 | `#quant` `#awesome-list` |
-| [shy3130/tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | Python | 8,947 | 工具 | 自托管 A 股量化工作台：策略、监控、回测、LLM 复盘 | `#quant` `#a-share` `#self-hosted` |
-| [Tangent-Wei/crypto_info](https://github.com/Tangent-Wei/crypto_info) | — | 2,914 | 清单 | 币圈工具与资料大全（交易所在内，偏引流性质） | `#crypto` `#awesome-list` |
-| [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | Python | 2,393 | 框架 | 面向金融市场的 Claude Code/agent 工具 | `#finance` `#agent` `#langchain` |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Python | 40,848 | 框架 | 个人交易 agent，带回测与多 agent 协作 | `#finance` `#agent` |
+| [xbtlin/ai-berkshire](https://github.com/xbtlin/ai-berkshire) | HTML | 17,511 | 框架 | 巴菲特/芒格/段永平/李录四大师方法论 + 多 agent 价值投资研究 | `#finance` `#agent` |
+| [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading) | Python | 16,621 | 清单 | 系统化交易库、策略、书与教程清单 | `#quant` `#awesome-list` |
+| [shy3130/tick-stock-panel](https://github.com/shy3130/tick-stock-panel) | Python | 9,204 | 工具 | 自托管 A 股量化工作台：策略、监控、回测、LLM 复盘 | `#quant` `#a-share` `#self-hosted` |
+| [Tangent-Wei/crypto_info](https://github.com/Tangent-Wei/crypto_info) | — | 2,912 | 清单 | 币圈工具与资料大全（交易所在内，偏引流性质） | `#crypto` `#awesome-list` |
+| [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | Python | 2,423 | 框架 | 面向金融市场的 Claude Code/agent 工具 | `#finance` `#agent` `#langchain` |
 
 ### G13 资源清单、独立开发者与内容生态（14）
 
@@ -223,33 +215,35 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [public-apis/public-apis](https://github.com/public-apis/public-apis) | Python | 504,598 | 清单 | 免费公开 API 的大型聚合清单 | `#api` `#awesome-list` |
-| [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | Python | 147,914 | 清单 | 100+ AI agent / skill / RAG 应用合集 | `#awesome-list` `#agent` |
-| [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | HTML | 145,445 | 清单 | 有免费额度的 SaaS/PaaS/IaaS 清单 | `#awesome-list` `#devops` |
-| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | — | 139,896 | 清单 | 各品牌 DESIGN.md 合集，丢给 coding agent 生成同款 UI | `#design` `#agent` `#awesome-list` |
-| [eternity4719/HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | HTML | 79,123 | 教程 | 高性价比人生指南，覆盖健康、理财、法律与职业 | `#health` `#finance` `#learning` |
-| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 62,693 | 清单 | 中国独立开发者项目列表 | `#indie` `#content` |
-| [DovAmir/awesome-design-patterns](https://github.com/DovAmir/awesome-design-patterns) | — | 50,098 | 清单 | 软件与架构设计模式清单 | `#design-patterns` `#awesome-list` |
-| [GitHubDaily/GitHubDaily](https://github.com/GitHubDaily/GitHubDaily) | — | 48,678 | 资源站 | 高质量开源项目日更推荐 | `#awesome-list` `#content` |
-| [goabstract/Awesome-Design-Tools](https://github.com/goabstract/Awesome-Design-Tools) | JavaScript | 42,213 | 清单 | 设计工具与插件的大型清单 | `#design` `#awesome-list` |
-| [geekan/HowToLiveLonger](https://github.com/geekan/HowToLiveLonger) | HTML | 36,394 | 教程 | 面向程序员的长寿与健康指南 | `#health` `#learning` |
-| [yikart/AiToEarn](https://github.com/yikart/AiToEarn) | TypeScript | 29,274 | 工具 | 面向内容发布与多平台自动化的 AI 工具 | `#automation` `#mcp` `#social-media` |
-| [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | JavaScript | 24,795 | 清单 | 中文独立博客列表 | `#indie` `#blog` |
-| [easychen/opc-methodology](https://github.com/easychen/opc-methodology) | PHP | 17,181 | 教程 | 《一人企业方法论》第二版 | `#indie` `#book` |
+| [public-apis/public-apis](https://github.com/public-apis/public-apis) | Python | 505,563 | 清单 | 免费公开 API 的大型聚合清单 | `#api` `#awesome-list` |
+| [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | Python | 148,614 | 清单 | 100+ AI agent / skill / RAG 应用合集 | `#awesome-list` `#agent` |
+| [ripienaar/free-for-dev](https://github.com/ripienaar/free-for-dev) | HTML | 146,081 | 清单 | 有免费额度的 SaaS/PaaS/IaaS 清单 | `#awesome-list` `#devops` |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | — | 142,984 | 清单 | 各品牌 DESIGN.md 合集，丢给 coding agent 生成同款 UI | `#design` `#agent` `#awesome-list` |
+| [eternity4719/HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | HTML | 79,693 | 教程 | 高性价比人生指南，覆盖健康、理财、法律与职业 | `#health` `#finance` `#learning` |
+| [1c7/chinese-independent-developer](https://github.com/1c7/chinese-independent-developer) | — | 62,844 | 清单 | 中国独立开发者项目列表 | `#indie` `#content` |
+| [DovAmir/awesome-design-patterns](https://github.com/DovAmir/awesome-design-patterns) | — | 50,190 | 清单 | 软件与架构设计模式清单 | `#design-patterns` `#awesome-list` |
+| [GitHubDaily/GitHubDaily](https://github.com/GitHubDaily/GitHubDaily) | — | 48,729 | 资源站 | 高质量开源项目日更推荐 | `#awesome-list` `#content` |
+| [goabstract/Awesome-Design-Tools](https://github.com/goabstract/Awesome-Design-Tools) | JavaScript | 42,270 | 清单 | 设计工具与插件的大型清单 | `#design` `#awesome-list` |
+| [geekan/HowToLiveLonger](https://github.com/geekan/HowToLiveLonger) | HTML | 36,417 | 教程 | 面向程序员的长寿与健康指南 | `#health` `#learning` |
+| [yikart/AiToEarn](https://github.com/yikart/AiToEarn) | TypeScript | 30,565 | 工具 | 面向内容发布与多平台自动化的 AI 工具 | `#automation` `#mcp` `#social-media` |
+| [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | JavaScript | 24,835 | 清单 | 中文独立博客列表 | `#indie` `#blog` |
+| [easychen/opc-methodology](https://github.com/easychen/opc-methodology) | PHP | 17,203 | 教程 | 《一人企业方法论》第二版 | `#indie` `#book` |
 | [dhamaniasad/awesome-postgres](https://github.com/dhamaniasad/awesome-postgres) | — | 12,205 | 清单 | PostgreSQL 生态资源清单 | `#database` `#awesome-list` |
 
-### G14 桌面工具、Office 与系统增强（6）
+### G14 桌面工具、Office 与系统增强（8）
 
 > 提升单人效率的成品工具，其中 OfficeCLI 是少见的“给 agent 用的 Office”。
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools) | Vue | 41,491 | 工具 | 开发者在线小工具集合，UX 出色 | `#tool` `#developer-tools` |
-| [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | C# | 34,011 | 工具 | 给 agent 用的 Office 套件 CLI：读写 Word/Excel/PPT，免装 Office | `#office` `#cli` `#agent` |
-| [t8y2/dbx](https://github.com/t8y2/dbx) | Rust | 33,121 | 工具 | 支持 100+ 数据库的跨平台客户端，含桌面、CLI 与 MCP | `#database` `#mcp` `#tool` |
-| [DevToys-app/DevToys](https://github.com/DevToys-app/DevToys) | C# | 32,408 | 工具 | 开发者瑞士军刀，跨平台桌面工具箱 | `#tool` `#desktop` |
-| [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | Python | 25,604 | 工具 | 跨平台多线程下载器，支持浏览器接管与插件 | `#download` `#desktop` |
-| [huami1314/GestaltX](https://github.com/huami1314/GestaltX) | Swift | 9,578 | 工具 | iOS 27.x 的 MobileGestalt 编辑器 | `#ios` `#mobile` `#system` |
+| [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools) | Vue | 41,532 | 工具 | 开发者在线小工具集合，UX 出色 | `#tool` `#developer-tools` |
+| [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) | C# | 34,167 | 工具 | 给 agent 用的 Office 套件 CLI：读写 Word/Excel/PPT，免装 Office | `#office` `#cli` `#agent` |
+| [t8y2/dbx](https://github.com/t8y2/dbx) | Rust | 33,998 | 工具 | 支持 100+ 数据库的跨平台客户端，含桌面、CLI 与 MCP | `#database` `#mcp` `#tool` |
+| [DevToys-app/DevToys](https://github.com/DevToys-app/DevToys) | C# | 32,414 | 工具 | 开发者瑞士军刀，跨平台桌面工具箱 | `#tool` `#desktop` |
+| [XiaoYouChR/Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | Python | 26,002 | 工具 | 跨平台多线程下载器，支持浏览器接管与插件 | `#download` `#desktop` |
+| [Koimsurai/Arke](https://github.com/Koimsurai/Arke) | Rust | 20,271 | 工具 | Rust + GPUI 编写的快速 Windows 文件浏览器 | `#file-manager` `#rust` `#windows` |
+| [huami1314/GestaltX](https://github.com/huami1314/GestaltX) | Swift | 10,020 | 工具 | iOS 27.x 的 MobileGestalt 编辑器 | `#ios` `#mobile` `#system` |
+| [SirilLM/siri-llm](https://github.com/SirilLM/siri-llm) | JavaScript | 2,308 | 工具 | 把 Siri 的通用问答与画图接到自有大模型 | `#ios` `#siri` `#llm` |
 
 ### G15 网络与自托管运维（1）
 
@@ -257,7 +251,7 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [oblien/openship](https://github.com/oblien/openship) | TypeScript | 15,567 | 工具 | 自托管部署平台 | `#devops` `#self-hosted` |
+| [oblien/openship](https://github.com/oblien/openship) | TypeScript | 15,618 | 工具 | 自托管部署平台 | `#devops` `#self-hosted` |
 
 ### G16 模型训练、微调与本地推理（4）
 
@@ -265,16 +259,16 @@ sources:
 
 | 仓库 | 语言 | ★ | 形态 | 定位 | 标签 |
 | --- | --- | --- | --- | --- | --- |
-| [unslothai/unsloth](https://github.com/unslothai/unsloth) | Python | 83,760 | 框架 | 开源 LLM 微调与强化学习库，主打显存优化和训练提速 | `#llm` `#fine-tuning` `#training` |
-| [Niko1221/Strata](https://github.com/Niko1221/Strata) | C++ | 62,049 | 工具 | 消费级硬件一键跑大模型的推理引擎，覆盖 Intel/AMD/NVIDIA/Apple | `#inference` `#local` `#hardware` |
-| [jesdga95/basalt](https://github.com/jesdga95/basalt) | C++ | 6,588 | 工具 | 面向 NVIDIA Blackwell 优化的本地推理引擎 | `#inference` `#local` `#nvidia` |
-| [incoai/splash](https://github.com/incoai/splash) | C++ | 4,084 | 工具 | 面向 Apple Silicon 的本地推理引擎 | `#inference` `#local` `#apple` |
+| [unslothai/unsloth](https://github.com/unslothai/unsloth) | Python | 84,737 | 框架 | 开源 LLM 微调与强化学习库，主打显存优化和训练提速 | `#llm` `#fine-tuning` `#training` |
+| [Niko1221/Strata](https://github.com/Niko1221/Strata) | C++ | 66,502 | 工具 | 消费级硬件一键跑大模型的推理引擎，覆盖 Intel/AMD/NVIDIA/Apple | `#inference` `#local` `#hardware` |
+| [jesdga95/basalt](https://github.com/jesdga95/basalt) | C++ | 8,691 | 工具 | 面向 NVIDIA Blackwell 优化的本地推理引擎 | `#inference` `#local` `#nvidia` |
+| [incoai/splash](https://github.com/incoai/splash) | C++ | 4,535 | 工具 | 面向 Apple Silicon 的本地推理引擎 | `#inference` `#local` `#apple` |
 
 ## 横向观察
 
-- **语言分布**：Python 33，TypeScript 22，未标注 15，JavaScript 12，Java 10，HTML 7。空语言多为纯 Markdown/提示词类仓库，代码不是主体。
-- **星数梯队**：10 万+ 24 个，5 万–10 万 19 个，1 万–5 万 52 个，1 万以下 27 个。星数在这里只反映流行度，不代表可维护性。
-- **活跃度（最后推送年份）**：2026 年 108 个，2025 年 3 个，2024 年 7 个，2023 年 2 个，2022 年 1 个，2021 年 1 个。可据此判断哪些项目已停止更新、哪些仍在快速迭代。
+- **语言分布**：Python 32，TypeScript 19，JavaScript 14，未标注 13，Java 10，Rust 6。空语言多为纯 Markdown/提示词类仓库，代码不是主体。
+- **星数梯队**：10 万+ 22 个，5 万–10 万 21 个，1 万–5 万 52 个，1 万以下 21 个。星数在这里只反映流行度，不代表可维护性。
+- **活跃度（最后推送年份）**：2026 年 103 个，2025 年 3 个，2024 年 7 个，2023 年 1 个，2022 年 1 个，2021 年 1 个。可据此判断哪些项目已停止更新、哪些仍在快速迭代。
 - **同一主题的重复度偏高**：Java 教程（JavaGuide / advanced-java / toBeBetterJavaer / CS-Notes）与 Spring 示例（SpringAll / spring-boot-demo / SpringBoot-Labs / rude-java）内容高度重叠；前端中后台模板有 4 个同质项目。后续若要深入，每组只需保留 1–2 个继续读。
 - **skill 类项目几乎都不靠代码取胜**：这一批（`#agent-skills`）主体是 Markdown 写的规范 + 少量脚本，说明 agent 能力的瓶颈正在从“能不能实现”转向“领域知识和验收标准写得够不够清楚”。
 
@@ -295,3 +289,15 @@ sources:
 - [ ] GitHub 网页端自建的 star 列表（Lists）未纳入，若用户有分组习惯，可导出后合并进本表。
 - [ ] 私有星标不可见，本表可能少于真实星标总数。
 - [ ] 下一步候选：按组各 ingest 1 个代表仓库（先 G4 知识库组与 G2 skill 组），生成实体页与概念页。
+
+## 关注列表（Following）
+
+- 当前关注 4 个账号，抓取时间 2026-12-20。
+- Following 是账号关系，不等同于星标项目，也不代表已阅读或推荐。
+
+| 账号 | 类型 | 链接 |
+| --- | --- | --- |
+| [lucidrains](https://github.com/lucidrains) | User | https://github.com/lucidrains |
+| [lijiejie](https://github.com/lijiejie) | User | https://github.com/lijiejie |
+| [geeeeeeeek](https://github.com/geeeeeeeek) | User | https://github.com/geeeeeeeek |
+| [anthropics](https://github.com/anthropics) | Organization | https://github.com/anthropics |
